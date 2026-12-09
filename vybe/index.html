@@ -216,12 +216,14 @@ textarea.fld{height:110px;padding:10px 12px;resize:none;font-size:14px}
 <symbol id="i-vid" viewBox="0 0 24 24"><path d="M3 5h13a1 1 0 0 1 1 1v3.5l4-3v11l-4-3V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm4 1h2v5h2l-3 3-3-3h2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></symbol>
 <symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></symbol>
 </svg>
 
 <header>
   <div class="logo"><b>VYBE</b><small>by xh3ka</small></div>
   <div class="lang" id="lang"></div>
+  <button class="ib" id="acct" aria-label="Account" style="position:relative"></button>
   <button class="ib" id="gear" aria-label="Impostazioni"><svg><use href="#i-gear"/></svg></button>
 </header>
 
@@ -231,6 +233,7 @@ textarea.fld{height:110px;padding:10px 12px;resize:none;font-size:14px}
   <section class="view" id="v-lib"></section>
   <section class="view" id="v-pl"></section>
   <section class="view" id="v-set"></section>
+  <section class="view" id="v-acc"></section>
 </main>
 
 <div id="bar">
@@ -292,11 +295,11 @@ const keyOf=tr=>tr?(tr.uri||tr.id):'';
 
 /* ---------- i18n ---------- */
 const L={
-it:{home:'Home',apkNote:'I download da YouTube in audio o video sono disponibili nell’app Android VYBE (APK).',emptyDlWeb:'Nessun file. Importa i tuoi brani audio e video dal dispositivo.',savedWeb:'I file importati restano salvati in questo browser.',linkCopied:'Link copiato',install:'Installa VYBE sul telefono: dal menu del browser scegli “Aggiungi a schermata Home”.',search:'Cerca',lib:'Libreria',hi:['Buonanotte','Buongiorno','Buon pomeriggio','Buonasera'],heroP:'Tutta la musica di YouTube, con video ufficiali, organizzata come su Spotify: playlist, preferiti, coda e download.',start:'Inizia ad ascoltare',trend:'Hit globali',recent:'Ascoltati di recente',sample:'Selezione iniziale di brani famosi: cerca per aggiungere i tuoi.',ph:'Artisti, brani, link YouTube o codice VYBE',nokey:'Per cercare serve una chiave gratuita di YouTube Data API. Puoi comunque incollare qui un link YouTube o un codice VYBE.',setkey:'Inseriscila nelle Impostazioni',browse:'Sfoglia',results:'Risultati',noRes:'Nessun risultato',likes:'Brani che ti piacciono',playlists:'Playlist',playlist:'Playlist',newpl:'Nuova playlist',plname:'Nome della playlist',cancel:'Annulla',save:'Salva',tracks:'brani',emptyPl:'Ancora nessun brano. Cerca una canzone e usa ⋯ → Aggiungi a playlist.',emptyLikes:'Tocca il cuore su un brano per salvarlo qui.',playNext:'Riproduci dopo',addQ:'Aggiungi alla coda',like:'Mi piace',unlike:'Rimuovi da Mi piace',addPl:'Aggiungi a playlist',remPl:'Rimuovi dalla playlist',remQ:'Rimuovi dalla coda',openYt:'Apri su YouTube',rename:'Rinomina',delPl:'Elimina playlist',added:'Aggiunto',addedQ:'Aggiunto alla coda',liked:'Aggiunto ai Mi piace',unliked:'Rimosso dai Mi piace',nowPl:'In riproduzione',queue:'In coda',clear:'Svuota',settings:'Impostazioni',apiKey:'Chiave YouTube Data API v3',keyHow:'Come ottenerla gratis (2 minuti):',k1:'Apri console.cloud.google.com e crea un progetto.',k2:'Cerca “YouTube Data API v3” e premi Abilita.',k3:'Credenziali → Crea credenziali → Chiave API.',k4:'Copia la chiave e incollala qui sopra.',quota:'Quota gratuita: circa 100 ricerche al giorno.',screen:'Tieni lo schermo acceso durante la riproduzione',data:'Dati',reset:'Cancella cronologia',saved:'Salvato',err:'Video non disponibile, passo al successivo',errNet:'Errore di rete o chiave non valida',from:'Da',quality:'Qualità video ridotta in streaming',about:'Lo streaming usa il player ufficiale di YouTube. I download sono per uso personale.',
+it:{home:'Home',noAds:'Senza pubblicità',noAdsSub:'Player VYBE: video diretti, senza annunci. Se un video non parte, usa il player YouTube.',vq:'Qualità video',adFallback:'Uso il player YouTube per questo video',shareTr:'Condividi brano',account:'Account',login:'Accedi',signup:'Registrati',username:'Nome utente',email:'Email',password:'Password',forgot:'Password dimenticata?',google:'Continua con Google',logout:'Esci',delAcc:'Elimina account',or:'oppure',synced:'Libreria sincronizzata su tutti i tuoi dispositivi.',syncErr:'Sincronizzazione non riuscita, riprovo alla prossima modifica.',inbox:'Ricevuti',inboxEmpty:'Quando un amico ti invia una playlist la trovi qui.',from2:'da',accept:'Aggiungi',ignore:'Ignora',sendUser:'Invia a un utente VYBE',sendLink:'Condividi link o codice',sendTo:'A chi la mandi?',sent:'Inviato a',noUser:'Utente non trovato',taken:'Nome utente già in uso',badUser:'Da 3 a 20 caratteri: lettere minuscole, numeri, _ o .',pickUser:'Scegli il tuo nome utente',welcome:'Benvenuto',resetSent:'Ti ho mandato un’email per reimpostare la password',acctOff:'La registrazione si sta attivando. Intanto usi VYBE senza account e i dati restano su questo dispositivo.',acctWhy:'Con l’account la tua libreria si sincronizza tra telefono e PC e puoi inviare playlist ai tuoi amici.',relogin:'Per sicurezza esci, rientra e riprova',errAuth:'Email o password non corretti',weakPw:'Password troppo corta: minimo 6 caratteri',emailUsed:'Email già registrata: accedi',confirmDel:'Elimina',delAsk:'Vuoi eliminare l’account? La musica salvata su questo dispositivo resta.',apkNote:'I download da YouTube in audio o video sono disponibili nell’app Android VYBE (APK).',emptyDlWeb:'Nessun file. Importa i tuoi brani audio e video dal dispositivo.',savedWeb:'I file importati restano salvati in questo browser.',linkCopied:'Link copiato',install:'Installa VYBE sul telefono: dal menu del browser scegli “Aggiungi a schermata Home”.',search:'Cerca',lib:'Libreria',hi:['Buonanotte','Buongiorno','Buon pomeriggio','Buonasera'],heroP:'Tutta la musica di YouTube, con video ufficiali, organizzata come su Spotify: playlist, preferiti, coda e download.',start:'Inizia ad ascoltare',trend:'Hit globali',recent:'Ascoltati di recente',sample:'Selezione iniziale di brani famosi: cerca per aggiungere i tuoi.',ph:'Artisti, brani, link YouTube o codice VYBE',nokey:'Per cercare serve una chiave gratuita di YouTube Data API. Puoi comunque incollare qui un link YouTube o un codice VYBE.',setkey:'Inseriscila nelle Impostazioni',browse:'Sfoglia',results:'Risultati',noRes:'Nessun risultato',likes:'Brani che ti piacciono',playlists:'Playlist',playlist:'Playlist',newpl:'Nuova playlist',plname:'Nome della playlist',cancel:'Annulla',save:'Salva',tracks:'brani',emptyPl:'Ancora nessun brano. Cerca una canzone e usa ⋯ → Aggiungi a playlist.',emptyLikes:'Tocca il cuore su un brano per salvarlo qui.',playNext:'Riproduci dopo',addQ:'Aggiungi alla coda',like:'Mi piace',unlike:'Rimuovi da Mi piace',addPl:'Aggiungi a playlist',remPl:'Rimuovi dalla playlist',remQ:'Rimuovi dalla coda',openYt:'Apri su YouTube',rename:'Rinomina',delPl:'Elimina playlist',added:'Aggiunto',addedQ:'Aggiunto alla coda',liked:'Aggiunto ai Mi piace',unliked:'Rimosso dai Mi piace',nowPl:'In riproduzione',queue:'In coda',clear:'Svuota',settings:'Impostazioni',apiKey:'Chiave YouTube Data API v3',keyHow:'Come ottenerla gratis (2 minuti):',k1:'Apri console.cloud.google.com e crea un progetto.',k2:'Cerca “YouTube Data API v3” e premi Abilita.',k3:'Credenziali → Crea credenziali → Chiave API.',k4:'Copia la chiave e incollala qui sopra.',quota:'Quota gratuita: circa 100 ricerche al giorno.',screen:'Tieni lo schermo acceso durante la riproduzione',data:'Dati',reset:'Cancella cronologia',saved:'Salvato',err:'Video non disponibile, passo al successivo',errNet:'Errore di rete o chiave non valida',from:'Da',quality:'Qualità video ridotta in streaming',about:'Lo streaming usa il player ufficiale di YouTube. I download sono per uso personale.',
 dl:'Scarica',dlTitle:'Scegli il formato',audio:'Audio',video:'Video',fast:'veloce',dlStart:'Download avviato',dlDone:'Scaricato',dlErr:'Download non riuscito',dlCanc:'Download annullato',loadingF:'Cerco i formati disponibili…',noFmt:'Formati non disponibili per questo video',downloads:'Scaricati',all:'Tutti',importF:'Importa dal telefono',shareFile:'Invia file',del:'Elimina',emptyDl:'Nessun file. Su un brano tocca ⋯ → Scarica, oppure importa i file che hai già.',sharePl:'Condividi playlist',shareLib:'Condividi libreria',importCode:'Importa codice',codePh:'Incolla qui il codice VYBE ricevuto',importBtn:'Importa',imported:'Importato',badCode:'Codice non valido',shareMsg:'Ti mando la mia musica su VYBE. Apri l’app, vai in Libreria → Importa codice e incolla:',noNet:'Sei offline e questo brano non è scaricato',saveIn:'I file scaricati vanno nelle cartelle Musica/VYBE e Film/VYBE del telefono.',copied:'Codice copiato',onlyApp:'Il download funziona nell’app Android.',downloading:'In download',offline:'Offline',willGet:'Riceverai',plN:'playlist',filesAdded:'File aggiunti',downloaded:'Scaricato',mood:['Pop','Hip-Hop','Reggaeton','Rap italiano','Balkan','Lo-fi','Afro','Dance']},
-en:{home:'Home',apkNote:'YouTube downloads (audio or video) are available in the VYBE Android app (APK).',emptyDlWeb:'No files yet. Import your audio and video files from this device.',savedWeb:'Imported files stay saved in this browser.',linkCopied:'Link copied',install:'Install VYBE on your phone: in the browser menu choose “Add to Home screen”.',search:'Search',lib:'Library',hi:['Good night','Good morning','Good afternoon','Good evening'],heroP:'All of YouTube’s music, with official videos, organized like Spotify: playlists, likes, queue and downloads.',start:'Start listening',trend:'Global hits',recent:'Recently played',sample:'Starter selection of famous songs: search to add your own.',ph:'Artists, songs, YouTube link or VYBE code',nokey:'Search needs a free YouTube Data API key. You can still paste a YouTube link or a VYBE code here.',setkey:'Add it in Settings',browse:'Browse',results:'Results',noRes:'No results',likes:'Liked songs',playlists:'Playlists',playlist:'Playlist',newpl:'New playlist',plname:'Playlist name',cancel:'Cancel',save:'Save',tracks:'songs',emptyPl:'No songs yet. Search a song and use ⋯ → Add to playlist.',emptyLikes:'Tap the heart on a song to save it here.',playNext:'Play next',addQ:'Add to queue',like:'Like',unlike:'Remove from Liked',addPl:'Add to playlist',remPl:'Remove from playlist',remQ:'Remove from queue',openYt:'Open on YouTube',rename:'Rename',delPl:'Delete playlist',added:'Added',addedQ:'Added to queue',liked:'Added to Liked',unliked:'Removed from Liked',nowPl:'Now playing',queue:'Up next',clear:'Clear',settings:'Settings',apiKey:'YouTube Data API v3 key',keyHow:'How to get it free (2 minutes):',k1:'Open console.cloud.google.com and create a project.',k2:'Search “YouTube Data API v3” and press Enable.',k3:'Credentials → Create credentials → API key.',k4:'Copy the key and paste it above.',quota:'Free quota: about 100 searches per day.',screen:'Keep screen on while playing',data:'Data',reset:'Clear history',saved:'Saved',err:'Video unavailable, skipping',errNet:'Network error or invalid key',from:'From',quality:'Lower streaming video quality',about:'Streaming uses the official YouTube player. Downloads are for personal use.',
+en:{home:'Home',noAds:'No ads',noAdsSub:'VYBE player: direct video, no ads. If a video does not start, the YouTube player is used.',vq:'Video quality',adFallback:'Using the YouTube player for this video',shareTr:'Share song',account:'Account',login:'Log in',signup:'Sign up',username:'Username',email:'Email',password:'Password',forgot:'Forgot password?',google:'Continue with Google',logout:'Log out',delAcc:'Delete account',or:'or',synced:'Library synced across all your devices.',syncErr:'Sync failed, retrying on the next change.',inbox:'Received',inboxEmpty:'When a friend sends you a playlist, you will find it here.',from2:'from',accept:'Add',ignore:'Ignore',sendUser:'Send to a VYBE user',sendLink:'Share link or code',sendTo:'Who are you sending it to?',sent:'Sent to',noUser:'User not found',taken:'Username already taken',badUser:'3 to 20 characters: lowercase letters, numbers, _ or .',pickUser:'Choose your username',welcome:'Welcome',resetSent:'We sent you an email to reset your password',acctOff:'Sign-up is being activated. Meanwhile you can use VYBE without an account; data stays on this device.',acctWhy:'With an account your library syncs between phone and PC and you can send playlists to friends.',relogin:'For security, log out, log back in and try again',errAuth:'Wrong email or password',weakPw:'Password too short: at least 6 characters',emailUsed:'Email already registered: log in',confirmDel:'Delete',delAsk:'Delete your account? Music saved on this device stays.',apkNote:'YouTube downloads (audio or video) are available in the VYBE Android app (APK).',emptyDlWeb:'No files yet. Import your audio and video files from this device.',savedWeb:'Imported files stay saved in this browser.',linkCopied:'Link copied',install:'Install VYBE on your phone: in the browser menu choose “Add to Home screen”.',search:'Search',lib:'Library',hi:['Good night','Good morning','Good afternoon','Good evening'],heroP:'All of YouTube’s music, with official videos, organized like Spotify: playlists, likes, queue and downloads.',start:'Start listening',trend:'Global hits',recent:'Recently played',sample:'Starter selection of famous songs: search to add your own.',ph:'Artists, songs, YouTube link or VYBE code',nokey:'Search needs a free YouTube Data API key. You can still paste a YouTube link or a VYBE code here.',setkey:'Add it in Settings',browse:'Browse',results:'Results',noRes:'No results',likes:'Liked songs',playlists:'Playlists',playlist:'Playlist',newpl:'New playlist',plname:'Playlist name',cancel:'Cancel',save:'Save',tracks:'songs',emptyPl:'No songs yet. Search a song and use ⋯ → Add to playlist.',emptyLikes:'Tap the heart on a song to save it here.',playNext:'Play next',addQ:'Add to queue',like:'Like',unlike:'Remove from Liked',addPl:'Add to playlist',remPl:'Remove from playlist',remQ:'Remove from queue',openYt:'Open on YouTube',rename:'Rename',delPl:'Delete playlist',added:'Added',addedQ:'Added to queue',liked:'Added to Liked',unliked:'Removed from Liked',nowPl:'Now playing',queue:'Up next',clear:'Clear',settings:'Settings',apiKey:'YouTube Data API v3 key',keyHow:'How to get it free (2 minutes):',k1:'Open console.cloud.google.com and create a project.',k2:'Search “YouTube Data API v3” and press Enable.',k3:'Credentials → Create credentials → API key.',k4:'Copy the key and paste it above.',quota:'Free quota: about 100 searches per day.',screen:'Keep screen on while playing',data:'Data',reset:'Clear history',saved:'Saved',err:'Video unavailable, skipping',errNet:'Network error or invalid key',from:'From',quality:'Lower streaming video quality',about:'Streaming uses the official YouTube player. Downloads are for personal use.',
 dl:'Download',dlTitle:'Choose format',audio:'Audio',video:'Video',fast:'fast',dlStart:'Download started',dlDone:'Downloaded',dlErr:'Download failed',dlCanc:'Download cancelled',loadingF:'Looking for available formats…',noFmt:'No formats available for this video',downloads:'Downloads',all:'All',importF:'Import from phone',shareFile:'Send file',del:'Delete',emptyDl:'No files yet. On a song tap ⋯ → Download, or import files you already have.',sharePl:'Share playlist',shareLib:'Share library',importCode:'Import code',codePh:'Paste the VYBE code you received',importBtn:'Import',imported:'Imported',badCode:'Invalid code',shareMsg:'Here is my music on VYBE. Open the app, go to Library → Import code and paste:',noNet:'You are offline and this song is not downloaded',saveIn:'Downloads go to the Music/VYBE and Movies/VYBE folders on your phone.',copied:'Code copied',onlyApp:'Downloads work in the Android app.',downloading:'Downloading',offline:'Offline',willGet:'You will get',plN:'playlists',filesAdded:'Files added',downloaded:'Downloaded',mood:['Pop','Hip-Hop','Reggaeton','Italian rap','Balkan','Lo-fi','Afro','Dance']},
-es:{home:'Inicio',apkNote:'Las descargas de YouTube (audio o video) están en la app Android VYBE (APK).',emptyDlWeb:'Aún no hay archivos. Importa tus audios y videos desde este dispositivo.',savedWeb:'Los archivos importados se guardan en este navegador.',linkCopied:'Enlace copiado',install:'Instala VYBE en tu teléfono: en el menú del navegador elige “Añadir a pantalla de inicio”.',search:'Buscar',lib:'Biblioteca',hi:['Buenas noches','Buenos días','Buenas tardes','Buenas noches'],heroP:'Toda la música de YouTube, con videos oficiales, organizada como Spotify: playlists, favoritos, cola y descargas.',start:'Empieza a escuchar',trend:'Éxitos globales',recent:'Escuchado recientemente',sample:'Selección inicial de canciones famosas: busca para añadir las tuyas.',ph:'Artistas, canciones, enlace de YouTube o código VYBE',nokey:'Para buscar necesitas una clave gratuita de YouTube Data API. Igualmente puedes pegar un enlace de YouTube o un código VYBE.',setkey:'Añádela en Ajustes',browse:'Explorar',results:'Resultados',noRes:'Sin resultados',likes:'Canciones que te gustan',playlists:'Playlists',playlist:'Playlist',newpl:'Nueva playlist',plname:'Nombre de la playlist',cancel:'Cancelar',save:'Guardar',tracks:'canciones',emptyPl:'Aún no hay canciones. Busca una y usa ⋯ → Añadir a playlist.',emptyLikes:'Toca el corazón en una canción para guardarla aquí.',playNext:'Reproducir después',addQ:'Añadir a la cola',like:'Me gusta',unlike:'Quitar de Me gusta',addPl:'Añadir a playlist',remPl:'Quitar de la playlist',remQ:'Quitar de la cola',openYt:'Abrir en YouTube',rename:'Renombrar',delPl:'Eliminar playlist',added:'Añadido',addedQ:'Añadido a la cola',liked:'Añadido a Me gusta',unliked:'Quitado de Me gusta',nowPl:'Reproduciendo',queue:'A continuación',clear:'Vaciar',settings:'Ajustes',apiKey:'Clave YouTube Data API v3',keyHow:'Cómo obtenerla gratis (2 minutos):',k1:'Abre console.cloud.google.com y crea un proyecto.',k2:'Busca “YouTube Data API v3” y pulsa Habilitar.',k3:'Credenciales → Crear credenciales → Clave de API.',k4:'Copia la clave y pégala arriba.',quota:'Cuota gratuita: unas 100 búsquedas al día.',screen:'Mantener la pantalla encendida',data:'Datos',reset:'Borrar historial',saved:'Guardado',err:'Video no disponible, saltando',errNet:'Error de red o clave no válida',from:'De',quality:'Menor calidad de video en streaming',about:'El streaming usa el reproductor oficial de YouTube. Las descargas son para uso personal.',
+es:{home:'Inicio',noAds:'Sin anuncios',noAdsSub:'Reproductor VYBE: video directo, sin anuncios. Si un video no arranca, se usa el de YouTube.',vq:'Calidad de video',adFallback:'Uso el reproductor de YouTube para este video',shareTr:'Compartir canción',account:'Cuenta',login:'Entrar',signup:'Registrarse',username:'Nombre de usuario',email:'Email',password:'Contraseña',forgot:'¿Olvidaste la contraseña?',google:'Continuar con Google',logout:'Salir',delAcc:'Eliminar cuenta',or:'o',synced:'Biblioteca sincronizada en todos tus dispositivos.',syncErr:'Sincronización fallida, reintento en el próximo cambio.',inbox:'Recibidos',inboxEmpty:'Cuando un amigo te envíe una playlist la verás aquí.',from2:'de',accept:'Añadir',ignore:'Ignorar',sendUser:'Enviar a un usuario VYBE',sendLink:'Compartir enlace o código',sendTo:'¿A quién se la envías?',sent:'Enviado a',noUser:'Usuario no encontrado',taken:'Nombre de usuario ya en uso',badUser:'De 3 a 20 caracteres: minúsculas, números, _ o .',pickUser:'Elige tu nombre de usuario',welcome:'Bienvenido',resetSent:'Te enviamos un email para restablecer la contraseña',acctOff:'El registro se está activando. Mientras tanto usas VYBE sin cuenta y los datos quedan en este dispositivo.',acctWhy:'Con la cuenta tu biblioteca se sincroniza entre teléfono y PC y puedes enviar playlists a tus amigos.',relogin:'Por seguridad sal, vuelve a entrar e inténtalo de nuevo',errAuth:'Email o contraseña incorrectos',weakPw:'Contraseña demasiado corta: mínimo 6 caracteres',emailUsed:'Email ya registrado: entra',confirmDel:'Eliminar',delAsk:'¿Eliminar tu cuenta? La música guardada en este dispositivo se queda.',apkNote:'Las descargas de YouTube (audio o video) están en la app Android VYBE (APK).',emptyDlWeb:'Aún no hay archivos. Importa tus audios y videos desde este dispositivo.',savedWeb:'Los archivos importados se guardan en este navegador.',linkCopied:'Enlace copiado',install:'Instala VYBE en tu teléfono: en el menú del navegador elige “Añadir a pantalla de inicio”.',search:'Buscar',lib:'Biblioteca',hi:['Buenas noches','Buenos días','Buenas tardes','Buenas noches'],heroP:'Toda la música de YouTube, con videos oficiales, organizada como Spotify: playlists, favoritos, cola y descargas.',start:'Empieza a escuchar',trend:'Éxitos globales',recent:'Escuchado recientemente',sample:'Selección inicial de canciones famosas: busca para añadir las tuyas.',ph:'Artistas, canciones, enlace de YouTube o código VYBE',nokey:'Para buscar necesitas una clave gratuita de YouTube Data API. Igualmente puedes pegar un enlace de YouTube o un código VYBE.',setkey:'Añádela en Ajustes',browse:'Explorar',results:'Resultados',noRes:'Sin resultados',likes:'Canciones que te gustan',playlists:'Playlists',playlist:'Playlist',newpl:'Nueva playlist',plname:'Nombre de la playlist',cancel:'Cancelar',save:'Guardar',tracks:'canciones',emptyPl:'Aún no hay canciones. Busca una y usa ⋯ → Añadir a playlist.',emptyLikes:'Toca el corazón en una canción para guardarla aquí.',playNext:'Reproducir después',addQ:'Añadir a la cola',like:'Me gusta',unlike:'Quitar de Me gusta',addPl:'Añadir a playlist',remPl:'Quitar de la playlist',remQ:'Quitar de la cola',openYt:'Abrir en YouTube',rename:'Renombrar',delPl:'Eliminar playlist',added:'Añadido',addedQ:'Añadido a la cola',liked:'Añadido a Me gusta',unliked:'Quitado de Me gusta',nowPl:'Reproduciendo',queue:'A continuación',clear:'Vaciar',settings:'Ajustes',apiKey:'Clave YouTube Data API v3',keyHow:'Cómo obtenerla gratis (2 minutos):',k1:'Abre console.cloud.google.com y crea un proyecto.',k2:'Busca “YouTube Data API v3” y pulsa Habilitar.',k3:'Credenciales → Crear credenciales → Clave de API.',k4:'Copia la clave y pégala arriba.',quota:'Cuota gratuita: unas 100 búsquedas al día.',screen:'Mantener la pantalla encendida',data:'Datos',reset:'Borrar historial',saved:'Guardado',err:'Video no disponible, saltando',errNet:'Error de red o clave no válida',from:'De',quality:'Menor calidad de video en streaming',about:'El streaming usa el reproductor oficial de YouTube. Las descargas son para uso personal.',
 dl:'Descargar',dlTitle:'Elige el formato',audio:'Audio',video:'Video',fast:'rápido',dlStart:'Descarga iniciada',dlDone:'Descargado',dlErr:'Descarga fallida',dlCanc:'Descarga cancelada',loadingF:'Buscando formatos disponibles…',noFmt:'No hay formatos disponibles para este video',downloads:'Descargas',all:'Todo',importF:'Importar del teléfono',shareFile:'Enviar archivo',del:'Eliminar',emptyDl:'Aún no hay archivos. En una canción toca ⋯ → Descargar, o importa los que ya tienes.',sharePl:'Compartir playlist',shareLib:'Compartir biblioteca',importCode:'Importar código',codePh:'Pega aquí el código VYBE recibido',importBtn:'Importar',imported:'Importado',badCode:'Código no válido',shareMsg:'Te paso mi música en VYBE. Abre la app, ve a Biblioteca → Importar código y pega:',noNet:'Estás sin conexión y esta canción no está descargada',saveIn:'Las descargas van a las carpetas Música/VYBE y Películas/VYBE del teléfono.',copied:'Código copiado',onlyApp:'Las descargas funcionan en la app Android.',downloading:'Descargando',offline:'Sin conexión',willGet:'Recibirás',plN:'playlists',filesAdded:'Archivos añadidos',downloaded:'Descargado',mood:['Pop','Hip-Hop','Reggaetón','Rap italiano','Balkan','Lo-fi','Afro','Dance']}};
 const MOODCOL=['#d4af37','#b2452f','#2f7d6d','#4b3f8f','#8c5a1e','#3d5a73','#a0662a','#7a2f55'];
 const MOODQ=['pop hits','hip hop hits','reggaeton hits','rap italiano','balkan music','lofi music','afrobeats','dance hits'];
@@ -304,10 +307,11 @@ const MOODQ=['pop hits','hip hop hits','reggaeton hits','rap italiano','balkan m
 /* ---------- state ---------- */
 const SAMPLE=[['kJQP7kiw5Fk','Despacito','Luis Fonsi ft. Daddy Yankee'],['JGwWNGJdvx8','Shape of You','Ed Sheeran'],['4NRXx6U8ABQ','Blinding Lights','The Weeknd'],['OPf0YbXqDm0','Uptown Funk','Mark Ronson ft. Bruno Mars'],['fJ9rUzIMcZQ','Bohemian Rhapsody','Queen'],['60ItHLz5WEA','Faded','Alan Walker'],['RgKAFK5djSk','See You Again','Wiz Khalifa ft. Charlie Puth'],['hT_nvWreIhg','Counting Stars','OneRepublic'],['YQHsXMglC9A','Hello','Adele'],['pRpeEdMmmQ0','Waka Waka','Shakira'],['2Vv-BfVoq4g','Perfect','Ed Sheeran'],['9bZkp7q19f0','Gangnam Style','PSY']].map(([id,title,author])=>({id,title,author}));
 const KEY='vybe.v1';
-let S={lang:'it',apiKey:'',likes:[],playlists:[],recent:[],files:[],queue:[],idx:-1,shuffle:false,repeat:0,screen:true,lowq:false,from:''};
+let S={lang:'it',apiKey:'',likes:[],playlists:[],recent:[],files:[],queue:[],idx:-1,shuffle:false,repeat:0,screen:true,lowq:false,noAds:true,vq:720,libAt:0,from:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!Array.isArray(S.files))S.files=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let FB=null,user=null,prof=null,inbox=[],fbState='off',unsubInbox=null,pushT=null,lastPush='',syncSt='',registering=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushLib()};
 const t=k=>(L[S.lang]||L.it)[k];
 const isLiked=tr=>S.likes.some(x=>keyOf(x)===keyOf(tr));
 const cur=()=>S.queue[S.idx];
@@ -365,13 +369,13 @@ let view='home',plOpen=null,results=[],lastQ='',libTab='pl',fileFilter='all';
 function go(v){view=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='pl'&&b.dataset.v==='lib')));render();$('#main').scrollTop=0}
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-$('#gear').onclick=()=>go('set');
+$('#gear').onclick=()=>go('set');$('#acct').onclick=()=>go('acc');
 
 function render(){
   $('#lang').innerHTML=['it','en','es'].map(l=>`<button class="${S.lang===l?'on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
   $$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();document.documentElement.lang=S.lang;render();renderPlayer()});
   $$('nav [data-i]').forEach(e=>e.textContent=t(e.dataset.i));
-  ({home:rHome,search:rSearch,lib:rLib,pl:rPl,set:rSet})[view]()}
+  ({home:rHome,search:rSearch,lib:rLib,pl:rPl,set:rSet,acc:rAcc})[view]();acctBtn()}
 
 function plCards(){return [{id:'likes',name:t('likes'),n:S.likes.length}].concat(S.playlists.map(p=>({id:'pl:'+p.id,name:p.name,n:p.tracks.length,img:p.tracks[0]&&coverOf(p.tracks[0])})))}
 function rHome(){const h=new Date().getHours(),g=t('hi')[h<5?0:h<12?1:h<18?2:3];
@@ -451,7 +455,7 @@ function rLib(){
   if(libTab==='pl'){
     $$('#v-lib [data-pl]').forEach(b=>b.onclick=()=>openPl(b.dataset.pl));
     $('#addPl2').onclick=()=>newPl();
-    $('#lShare').onclick=()=>shareCode({v:1,p:[packPl(t('likes'),S.likes)].concat(S.playlists.map(p=>packPl(p.name,p.tracks))).filter(p=>p.t.length)});
+    $('#lShare').onclick=()=>shareSheet({v:1,p:[packPl(t('likes'),S.likes)].concat(S.playlists.map(p=>packPl(p.name,p.tracks))).filter(p=>p.t.length)});
     $('#lCode').onclick=()=>importCodeSheet('');
   }else{
     $$('#v-lib [data-f]').forEach(b=>b.onclick=()=>{fileFilter=b.dataset.f;render()});
@@ -470,29 +474,125 @@ function rPl(){const id=plOpen,tr=plTracks(id);lists[id]=tr;const isL=id==='like
   bindRows($('#plList'));
   $('#plPlay').onclick=()=>tr.length&&playList(tr,S.shuffle?Math.floor(Math.random()*tr.length):0,id);
   $('#plShuf').onclick=()=>{S.shuffle=!S.shuffle;save();render();renderPlayer()};
-  $('#plShare').onclick=()=>shareCode({v:1,p:[packPl(ctxName(id),tr)]});
+  $('#plShare').onclick=()=>shareSheet({v:1,p:[packPl(ctxName(id),tr)]});
   const pm=$('#plMore');if(pm)pm.onclick=()=>{const p=S.playlists.find(p=>'pl:'+p.id===id);
     sheet(`<button class="it" id="mRen">${ic('edit')}${t('rename')}</button><button class="it" id="mSh">${ic('share')}${t('sharePl')}</button><button class="it" id="mDel">${ic('trash')}${t('delPl')}</button>`);
     $('#mRen').onclick=()=>{closeSheet();setTimeout(()=>ask(t('rename'),p.name,n=>{p.name=n;save();render()}),260)};
-    $('#mSh').onclick=()=>{closeSheet();shareCode({v:1,p:[packPl(p.name,p.tracks)]})};
+    $('#mSh').onclick=()=>{closeSheet();setTimeout(()=>shareSheet({v:1,p:[packPl(p.name,p.tracks)]}),260)};
     $('#mDel').onclick=()=>{S.playlists=S.playlists.filter(x=>x!==p);save();closeSheet();go('lib')}}}
 
 function rSet(){$('#v-set').innerHTML=`<h1>${t('settings')}</h1>
   <div class="card"><label for="key">${t('apiKey')}</label><input class="fld" id="key" value="${esc(S.apiKey)}" placeholder="AIza..." autocomplete="off" spellcheck="false">
   <button class="btn" id="kSave" style="margin-top:12px">${t('save')}</button>
   <p style="margin:14px 0 0;font-size:13px">${t('keyHow')}</p><ol><li>${t('k1')} <a href="#" class="link" id="gcl">↗</a></li><li>${t('k2')}</li><li>${t('k3')}</li><li>${t('k4')}</li></ol><p style="color:var(--mut);font-size:12px">${t('quota')}</p></div>
-  <div class="card"><div class="sw"><span>${t('screen')}</span><button class="tg ${S.screen?'on':''}" id="tgS"></button></div><div class="sw"><span>${t('quality')}</span><button class="tg ${S.lowq?'on':''}" id="tgQ"></button></div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">${NAT?t('saveIn'):t('savedWeb')}</p></div>${NAT?'':`<div class="card"><p style="margin:0 0 8px">${t('install')}</p><p style="color:var(--mut);font-size:13px;margin:0 0 12px">${t('apkNote')}</p><a class="btn" href="VYBE-xh3ka-v1.1.apk" download style="text-decoration:none">${ic('dl')}APK Android</a></div>`}
-  <div class="card"><label>${t('data')}</label><button class="btn ghost" id="rst">${ic('trash')}${t('reset')}</button><p style="color:var(--mut);font-size:12px;margin:14px 0 0">${t('about')}</p><p style="color:var(--gold3);font-size:12px;margin:8px 0 0">VYBE ${NAT?'1.1':'Web 1.1'} · xh3ka</p></div>`;
+  ${NAT?`<div class="card"><div class="sw"><span><b style="font-weight:600">${t('noAds')}</b><br><small style="color:var(--mut)">${t('noAdsSub')}</small></span><button class="tg ${S.noAds!==false?'on':''}" id="tgA"></button></div><label style="margin-top:12px">${t('vq')}</label><div class="seg" style="margin:0">${[360,480,720,1080].map(q=>`<button class="${(+S.vq||720)===q?'on':''}" data-vq="${q}">${q}p</button>`).join('')}</div></div>`:''}
+  <div class="card"><div class="sw"><span>${t('screen')}</span><button class="tg ${S.screen?'on':''}" id="tgS"></button></div><div class="sw"><span>${t('quality')}</span><button class="tg ${S.lowq?'on':''}" id="tgQ"></button></div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">${NAT?t('saveIn'):t('savedWeb')}</p></div>${NAT?'':`<div class="card"><p style="margin:0 0 8px">${t('install')}</p><p style="color:var(--mut);font-size:13px;margin:0 0 12px">${t('apkNote')}</p><a class="btn" href="VYBE-xh3ka-v1.2.apk" download style="text-decoration:none">${ic('dl')}APK Android</a></div>`}
+  <div class="card"><label>${t('data')}</label><button class="btn ghost" id="rst">${ic('trash')}${t('reset')}</button><p style="color:var(--mut);font-size:12px;margin:14px 0 0">${t('about')}</p><p style="color:var(--gold3);font-size:12px;margin:8px 0 0">VYBE ${NAT?'1.2':'Web 1.2'} · xh3ka</p></div>`;
   $('#kSave').onclick=()=>{S.apiKey=$('#key').value.trim();save();toast(t('saved'))};
   $('#gcl').onclick=e=>{e.preventDefault();openExt('https://console.cloud.google.com/apis/library/youtube.googleapis.com')};
   $('#tgS').onclick=()=>{S.screen=!S.screen;save();keepOn();render()};
   $('#tgQ').onclick=()=>{S.lowq=!S.lowq;save();applyQ();render()};
+  const ta=$('#tgA');if(ta)ta.onclick=()=>{S.noAds=S.noAds===false;save();render();toast(t('saved'))};
+  $$('[data-vq]').forEach(b=>b.onclick=()=>{S.vq=+b.dataset.vq;save();render()});
   $('#rst').onclick=()=>{S.recent=[];save();toast(t('saved'))}}
 
 /* ---------- sharing codes ---------- */
 const packPl=(n,tr)=>({n,t:tr.filter(x=>x.id).map(x=>[x.id,x.title,x.author||''])});
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+/* ---------- accounts (Firebase) ---------- */
+const FBV='10.12.2',CFG_URL='https://marioxh3ka.github.io/vybe/firebase-config.json';
+const loadJs=src=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+async function fbInit(){fbState='loading';let cfg=null;
+  try{cfg=NAT?await get(CFG_URL):await fetch('firebase-config.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){}
+  if(!cfg||!cfg.apiKey){fbState='nocfg';if(view==='acc')render();return}
+  try{for(const m of ['app','auth','firestore'])await loadJs(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);
+    firebase.initializeApp(cfg);FB={auth:firebase.auth(),db:firebase.firestore()};fbState='ready';FB.auth.onAuthStateChanged(onUser)}
+  catch(e){fbState='nocfg'}
+  if(view==='acc')render();else acctBtn()}
+function acctBtn(){const b=$('#acct');if(!b)return;const n=inbox.length;
+  b.innerHTML=user&&prof&&prof.username?`<span style="width:30px;height:30px;border-radius:50%;background:var(--g);color:#120d02;display:grid;place-items:center;font-weight:800;font-size:14px">${esc((prof.name||prof.username)[0].toUpperCase())}</span>`:ic('user');
+  if(n)b.innerHTML+=`<i style="position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:8px;background:#e5484d;color:#fff;font:600 10px/16px Sora,sans-serif;font-style:normal;text-align:center;padding:0 4px">${n}</i>`}
+async function onUser(u){user=u;prof=null;inbox=[];if(unsubInbox){unsubInbox();unsubInbox=null}
+  if(u){try{const d=await FB.db.collection('users').doc(u.uid).get();prof=d.exists?d.data():null}catch(e){}
+    if(prof&&prof.lib)mergeLib(prof.lib,prof.updated||0);
+    if(prof&&prof.username)pushLib(true);
+    unsubInbox=FB.db.collection('inbox').doc(u.uid).collection('items').orderBy('at','desc').limit(50).onSnapshot(sn=>{inbox=sn.docs.map(d=>({id:d.id,...d.data()}));acctBtn();if(view==='acc')render()},()=>{})}
+  if(view==='acc'||(u&&!registering&&!(prof&&prof.username)))go('acc');else acctBtn()}
+function mergeLib(js,cu){let C;try{C=JSON.parse(js)}catch(e){return}
+  const newer=cu>(S.libAt||0);
+  (C.likes||[]).forEach(x=>{if(!S.likes.some(y=>keyOf(y)===keyOf(x)))S.likes.push(x)});
+  (C.playlists||[]).forEach(p=>{const l=S.playlists.find(x=>x.id===p.id);
+    if(!l)S.playlists.push({id:p.id,name:p.name,tracks:p.tracks||[]});
+    else if(newer){l.name=p.name;l.tracks=(p.tracks||[]).concat(l.tracks.filter(x=>!x.id))}});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function libJson(){const st=a=>a.filter(x=>x.id).map(({id,title,author})=>({id,title,author:author||''}));
+  return JSON.stringify({likes:st(S.likes),playlists:S.playlists.map(p=>({id:p.id,name:p.name,tracks:st(p.tracks)}))})}
+function pushLib(now){if(!user||!FB||!prof||!prof.username)return;clearTimeout(pushT);
+  pushT=setTimeout(()=>{const j=libJson();if(j===lastPush)return;lastPush=j;S.libAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    FB.db.collection('users').doc(user.uid).set({lib:j,updated:S.libAt},{merge:true}).then(()=>{syncSt='ok';if(view==='acc')render()}).catch(()=>{syncSt='err';lastPush='';if(view==='acc')render()})},now?20:2000)}
+const unOk=u=>/^[a-z0-9_.]{3,20}$/.test(u);
+async function claimUsername(un,disp){const ref=FB.db.collection('usernames').doc(un),me=FB.db.collection('users').doc(user.uid);
+  await FB.db.runTransaction(async tx=>{const d=await tx.get(ref);if(d.exists&&d.data().uid!==user.uid)throw {code:'taken'};tx.set(ref,{uid:user.uid});tx.set(me,{username:un,name:disp||un,created:Date.now()},{merge:true})});
+  prof={...(prof||{}),username:un,name:disp||un};pushLib(true)}
+function authErr(e){const c=(e&&e.code)||'';
+  toast(c==='taken'?t('taken'):c==='badUser'?t('badUser'):/weak-password/.test(c)?t('weakPw'):/email-already/.test(c)?t('emailUsed'):/requires-recent-login/.test(c)?t('relogin'):/user-not-found|wrong-password|invalid-credential|invalid-email|invalid-login/.test(c)?t('errAuth'):/network/.test(c)?t('errNet'):(c||t('errNet')))}
+let accTab='in';
+function rAcc(){const v=$('#v-acc');
+  if(fbState==='off'||fbState==='loading'){v.innerHTML=`<h1>${t('account')}</h1><div class="spin"></div>`;if(fbState==='off')fbInit();return}
+  if(fbState==='nocfg'){v.innerHTML=`<h1>${t('account')}</h1><div class="card"><p style="margin:0 0 8px">${t('acctWhy')}</p><p style="color:var(--mut);font-size:13px;margin:0">${t('acctOff')}</p></div>`;return}
+  if(!user){
+    v.innerHTML=`<h1>${t('account')}</h1><p style="color:var(--mut);margin:-6px 0 16px">${t('acctWhy')}</p>
+    <div class="seg"><button class="${accTab==='in'?'on':''}" data-at="in">${t('login')}</button><button class="${accTab==='up'?'on':''}" data-at="up">${t('signup')}</button></div>
+    <form class="card" id="af">${accTab==='up'?`<label for="aU">${t('username')}</label><input class="fld" id="aU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="es. mario_x" style="margin-bottom:12px">`:''}
+    <label for="aE">${t('email')}</label><input class="fld" id="aE" type="email" autocomplete="email" style="margin-bottom:12px">
+    <label for="aP">${t('password')}</label><input class="fld" id="aP" type="password" autocomplete="${accTab==='up'?'new-password':'current-password'}" minlength="6">
+    <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:16px">${accTab==='up'?t('signup'):t('login')}</button>
+    ${accTab==='in'?`<button type="button" class="link" id="aF" style="display:block;margin:14px auto 0">${t('forgot')}</button>`:''}</form>
+    ${NAT?'':`<p style="text-align:center;color:var(--mut);margin:4px 0 12px">${t('or')}</p><button class="btn ghost" id="aG" style="width:100%;justify-content:center"><b style="font-weight:800;color:var(--gold2)">G</b>${t('google')}</button>`}`;
+    $$('[data-at]').forEach(b=>b.onclick=()=>{accTab=b.dataset.at;render()});
+    $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#aE').value.trim(),pw=$('#aP').value;const btn=e.submitter||$('#af .btn');btn.disabled=true;
+      try{if(accTab==='up'){const un=$('#aU').value.trim().toLowerCase();if(!unOk(un))throw {code:'badUser'};
+          const ex=await FB.db.collection('usernames').doc(un).get().catch(()=>null);if(ex&&ex.exists)throw {code:'taken'};
+          registering=true;await FB.auth.createUserWithEmailAndPassword(em,pw);user=FB.auth.currentUser;await claimUsername(un,un);registering=false;accTab='in';toast(t('welcome')+' @'+un);go('acc')}
+        else await FB.auth.signInWithEmailAndPassword(em,pw)}
+      catch(x){registering=false;authErr(x)}btn.disabled=false};
+    const f=$('#aF');if(f)f.onclick=()=>{const em=$('#aE').value.trim();if(!em){$('#aE').focus();return}FB.auth.sendPasswordResetEmail(em).then(()=>toast(t('resetSent')),authErr)};
+    const g=$('#aG');if(g)g.onclick=()=>{const pr=new firebase.auth.GoogleAuthProvider();FB.auth.signInWithPopup(pr).catch(x=>{if(/popup/.test(x.code||''))FB.auth.signInWithRedirect(pr);else authErr(x)})};
+    return}
+  if(!prof||!prof.username){
+    v.innerHTML=`<h1>${t('pickUser')}</h1><form class="card" id="uf"><label for="aU">${t('username')}</label><input class="fld" id="aU" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="es. mario_x"><p style="color:var(--mut);font-size:12px">${t('badUser')}</p><button class="btn" type="submit">${t('save')}</button></form><button class="btn ghost" id="aO">${t('logout')}</button>`;
+    $('#uf').onsubmit=async e=>{e.preventDefault();const un=$('#aU').value.trim().toLowerCase();try{if(!unOk(un))throw {code:'badUser'};await claimUsername(un,(user.displayName||un).slice(0,40));toast(t('welcome')+' @'+un);render()}catch(x){authErr(x)}};
+    $('#aO').onclick=()=>FB.auth.signOut();return}
+  const nm=prof.name||prof.username;
+  v.innerHTML=`<div class="hero" style="display:flex;gap:16px;align-items:center"><span style="width:72px;height:72px;border-radius:50%;background:var(--g);color:#120d02;display:grid;place-items:center;font-weight:800;font-size:30px;flex:none;position:relative;z-index:1">${esc(nm[0].toUpperCase())}</span><div style="position:relative;z-index:1;overflow:hidden"><h1 style="margin:0 0 2px;font-size:24px">${esc(nm)}</h1><div style="color:var(--gold2)">@${esc(prof.username)}</div><small style="color:var(--mut)">${esc(user.email||'')}</small></div></div>
+  <p style="color:${syncSt==='err'?'#e5484d':'var(--mut)'};font-size:13px;margin:12px 2px">${syncSt==='err'?t('syncErr'):t('synced')}</p>
+  <h2>${t('inbox')}${inbox.length?` <small style="color:var(--gold2);font-size:13px">${inbox.length}</small>`:''}</h2>
+  ${inbox.length?inbox.map((x,i)=>{let n=0;try{n=JSON.parse(x.t).length}catch(e){}return `<div class="tr"><div class="im" style="display:grid;place-items:center;background:var(--g);color:#120d02">${ic('list')}</div><div class="tx"><b>${esc(x.n)}</b><span>${t('from2')} @${esc(x.from)} · ${n} ${t('tracks')}</span></div><button class="ib" data-ig="${i}" aria-label="${t('ignore')}">${ic('x')}</button><button class="btn" data-ok="${i}" style="padding:8px 14px;min-height:40px">${t('accept')}</button></div>`}).join(''):`<div class="empty" style="padding:20px 10px">${t('inboxEmpty')}</div>`}
+  <div class="tools" style="margin-top:24px"><button class="btn ghost" id="aO">${t('logout')}</button><button class="btn ghost" id="aD" style="color:#e5484d">${ic('trash')}${t('delAcc')}</button></div>`;
+  const del=x=>FB.db.collection('inbox').doc(user.uid).collection('items').doc(x.id).delete().catch(()=>{});
+  $$('[data-ok]').forEach(b=>b.onclick=()=>{const x=inbox[+b.dataset.ok];let tr=[];try{tr=JSON.parse(x.t)}catch(e){}
+    const tracks=tr.filter(a=>Array.isArray(a)&&/^[\w-]{11}$/.test(a[0])).map(a=>({id:a[0],title:String(a[1]||'YouTube').slice(0,200),author:String(a[2]||'').slice(0,120)}));
+    let nm2=String(x.n||t('playlist')).slice(0,60),k=2;while(S.playlists.some(p=>p.name===nm2))nm2=x.n+' '+k++;
+    if(tracks.length){S.playlists.push({id:uid(),name:nm2,tracks});save();toast(t('imported')+' · '+nm2)}del(x)});
+  $$('[data-ig]').forEach(b=>b.onclick=()=>del(inbox[+b.dataset.ig]));
+  $('#aO').onclick=()=>{accTab='in';FB.auth.signOut();toast(t('logout'))};
+  $('#aD').onclick=()=>{sheet(`<div style="padding:6px 8px"><b style="font-size:17px">${t('delAcc')}</b><p style="color:var(--mut)">${t('delAsk')}</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="dN">${t('cancel')}</button><button class="btn" id="dY" style="background:#e5484d;color:#fff">${t('confirmDel')}</button></div></div>`);
+    $('#dN').onclick=closeSheet;
+    $('#dY').onclick=async()=>{try{const u=user,un=prof.username;await FB.db.collection('usernames').doc(un).delete();await FB.db.collection('users').doc(u.uid).delete();await u.delete();closeSheet();toast(t('saved'))}catch(x){closeSheet();authErr(x)}}}}
+function shareSheet(obj){if(!obj.p.length||!obj.p.some(p=>p.t.length)){toast(t('emptyPl'));return}
+  if(fbState==='off')fbInit();
+  sheet(`<b style="display:block;padding:6px 8px 8px;font-size:17px">${esc(obj.p.length===1?obj.p[0].n:t('shareLib'))}</b>
+  <button class="it" id="shU">${ic('user')}${t('sendUser')}</button><button class="it" id="shL">${ic('link')}${t('sendLink')}</button>`);
+  $('#shL').onclick=()=>{closeSheet();shareCode(obj)};
+  $('#shU').onclick=()=>{if(!(user&&prof&&prof.username)){closeSheet();go('acc');return}
+    sheet(`<form style="padding:6px 8px" id="suf"><b style="font-size:17px">${t('sendTo')}</b><input class="fld" id="suI" style="margin:14px 0" placeholder="@nome_utente" autocapitalize="none" spellcheck="false"><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="suN">${t('cancel')}</button><button class="btn" type="submit">${t('sendUser').split(' ')[0]}</button></div></form>`);
+    setTimeout(()=>$('#suI').focus(),250);$('#suN').onclick=closeSheet;
+    $('#suf').onsubmit=async e=>{e.preventDefault();const un=$('#suI').value.trim().toLowerCase().replace(/^@/,'');if(!unOk(un)){toast(t('noUser'));return}
+      try{const d=await FB.db.collection('usernames').doc(un).get();if(!d.exists){toast(t('noUser'));return}
+        const to=d.data().uid,box=FB.db.collection('inbox').doc(to).collection('items');
+        for(const p of obj.p)if(p.t.length)await box.add({fromUid:user.uid,from:prof.username,n:String(p.n).slice(0,60),t:JSON.stringify(p.t.slice(0,500)),at:Date.now()});
+        closeSheet();toast(t('sent')+' @'+un)}catch(x){authErr(x)}}}}
 function shareCode(obj){if(!obj.p.length||!obj.p.some(p=>p.t.length)){toast(t('emptyPl'));return}
   const code='VYBE1:'+b64e(JSON.stringify(obj)),text=t('shareMsg')+'\n\n'+code;
   if(NAT&&NAT.shareText){NAT.shareText(text);return}
@@ -556,6 +656,7 @@ function trackMenu(tr,ctx,i){const inPl=ctx.startsWith('pl:'),liked=isLiked(tr),
   ${local?`<button class="it" data-a="send">${ic('share')}${t('shareFile')}</button>`:''}
   ${inPl?`<button class="it" data-a="rem">${ic('trash')}${t('remPl')}</button>`:''}${ctx==='queue'?`<button class="it" data-a="remq">${ic('trash')}${t('remQ')}</button>`:''}
   ${local&&ctx==='files'?`<button class="it" data-a="del">${ic('trash')}${t('del')}</button>`:''}
+  ${tr.id?`<button class="it" data-a="send2">${ic('share')}${t('shareTr')}</button>`:''}
   ${tr.id?`<button class="it" data-a="yt">${ic('yt')}${t('openYt')}</button>`:''}`);
   $$('#sheet .it').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
     if(a==='dl'){dlSheet(tr);return}
@@ -567,6 +668,7 @@ function trackMenu(tr,ctx,i){const inPl=ctx.startsWith('pl:'),liked=isLiked(tr),
     if(a==='rem'){const p=S.playlists.find(p=>'pl:'+p.id===ctx);p.tracks.splice(i,1)}
     if(a==='remq'){S.queue.splice(i,1);if(i<S.idx)S.idx--;else if(i===S.idx){S.idx--;next(true)}}
     if(a==='del')delFile(tr);
+    if(a==='send2'){closeSheet();setTimeout(()=>shareSheet({v:1,p:[packPl(tr.title,[tr])]}),260);return}
     if(a==='yt')openExt('https://www.youtube.com/watch?v='+tr.id);
     save();closeSheet();render();renderPlayer()})}
 function plPick(tr){sheet(`<b style="display:block;padding:6px 8px 8px;font-size:17px">${t('addPl')}</b><button class="it" data-p="new">${ic('plus')}${t('newpl')}</button>`+S.playlists.map(p=>`<button class="it" data-p="${p.id}">${ic('list')}${esc(p.name)} <small style="color:var(--mut);margin-left:auto">${p.tracks.length}</small></button>`).join(''));
@@ -574,9 +676,11 @@ function plPick(tr){sheet(`<b style="display:block;padding:6px 8px 8px;font-size
     if(b.dataset.p==='new'){closeSheet();setTimeout(()=>newPl(add),260)}else{add(S.playlists.find(p=>p.id===b.dataset.p));closeSheet()}})}
 function toggleLike(tr){if(!tr)return;if(isLiked(tr)){S.likes=S.likes.filter(x=>keyOf(x)!==keyOf(tr));toast(t('unliked'))}else{S.likes.unshift({...tr});toast(t('liked'))}save();renderPlayer();if(view!=='search')render()}
 
-/* ---------- player: YouTube stream or local file ---------- */
-let P=null,ready=false,pending=null,playing=false,seeking=false,mode='yt';
-const LV=$('#lv');
+/* ---------- player: YouTube embed, VYBE player (no ads) or local file ---------- */
+let P=null,ready=false,pending=null,playing=false,seeking=false,mode='yt',dash=false,loadTok=0;
+const LV=$('#lv'),LA=new Audio();LA.preload='auto';
+const master=()=>mode==='nat'&&dash?LA:LV;
+const isEl=()=>mode==='local'||mode==='nat';
 window.onYouTubeIframeAPIReady=()=>{};
 function ensurePlayer(cb){if(P){ready?cb():(pending=cb);return}
   if(!window.YT||!YT.Player){if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
@@ -584,19 +688,32 @@ function ensurePlayer(cb){if(P){ready?cb():(pending=cb);return}
   pending=cb;
   P=new YT.Player('yt',{width:'100%',height:'100%',host:'https://www.youtube.com',playerVars:{playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,origin:location.origin,widget_referrer:location.href},
     events:{onReady:()=>{ready=true;applyQ();const f=pending;pending=null;f&&f()},onStateChange:onState,onError:onErr}})}
-const pCur=()=>mode==='local'?LV.currentTime||0:(P&&ready&&P.getCurrentTime?P.getCurrentTime():0);
-const pDur=()=>mode==='local'?(isFinite(LV.duration)?LV.duration:0):(P&&ready&&P.getDuration?P.getDuration():0);
-const pSeek=s=>{if(mode==='local')LV.currentTime=s;else if(P&&ready)P.seekTo(s,true)};
-const pPlay=()=>{if(mode==='local')LV.play().catch(()=>{});else if(P&&ready)P.playVideo()};
-const pPause=()=>{if(mode==='local')LV.pause();else if(P&&ready)P.pauseVideo()};
+const pCur=()=>isEl()?master().currentTime||0:(P&&ready&&P.getCurrentTime?P.getCurrentTime():0);
+const pDur=()=>{if(isEl()){const d=master().duration;return isFinite(d)?d:0}return P&&ready&&P.getDuration?P.getDuration():0};
+const pSeek=s=>{if(isEl()){master().currentTime=s;if(mode==='nat'&&dash&&LV.getAttribute('src'))LV.currentTime=s}else if(P&&ready)P.seekTo(s,true)};
+const pPlay=()=>{if(isEl()){master().play().catch(()=>{});if(mode==='nat'&&dash&&LV.getAttribute('src'))LV.play().catch(()=>{})}else if(P&&ready)P.playVideo()};
+const pPause=()=>{if(isEl()){LA._w=0;LV.pause();LA.pause()}else if(P&&ready)P.pauseVideo()};
+function stopEls(){LA._w=0;LV.pause();LA.pause();LV.removeAttribute('src');LA.removeAttribute('src');try{LV.load()}catch(e){}LV.muted=false}
+function showEl(){if(P&&ready)P.pauseVideo();$('#ytw').style.display='none';LV.style.display='block'}
+function ytLoad(tr,autoplay){mode='yt';dash=false;stopEls();LV.style.display='none';$('#ytw').style.display='block';
+  ensurePlayer(()=>{autoplay?P.loadVideoById({videoId:tr.id}):P.cueVideoById(tr.id);applyQ()})}
+const natInfo=id=>new Promise(res=>{const cb=++fn;fcbs[cb]=res;NAT.streamInfo(cb,id,+S.vq||720)});
 function playList(arr,i,ctx){if(!arr||!arr.length)return;S.queue=arr.map(x=>({...x}));S.idx=i;S.from=ctx||'';save();loadCur()}
 function loadCur(autoplay=true){const tr=cur();if(!tr)return;document.body.classList.add('hasp');
   S.recent=[tr].concat(S.recent.filter(x=>keyOf(x)!==keyOf(tr))).slice(0,30);save();
-  const loc=localFor(tr);
-  if(loc){mode='local';if(P&&ready)P.pauseVideo();$('#ytw').style.display='none';LV.style.display='block';LV.poster=coverOf(loc);srcFor(loc).then(u=>{if(keyOf(cur())!==keyOf(tr)||!u)return;LV.src=u;if(autoplay)LV.play().catch(()=>{})})}
-  else{if(!navigator.onLine){if(autoplay)toast(t('noNet'));mode='yt';playing=false;renderPlayer();return}
-    mode='yt';LV.pause();LV.removeAttribute('src');LV.load();LV.style.display='none';$('#ytw').style.display='block';
-    ensurePlayer(()=>{autoplay?P.loadVideoById({videoId:tr.id}):P.cueVideoById(tr.id);applyQ()})}
+  const tok=++loadTok,loc=localFor(tr);stopEls();dash=false;
+  if(loc){mode='local';showEl();LV.poster=coverOf(loc);srcFor(loc).then(u=>{if(tok!==loadTok||!u)return;LV.src=u;if(autoplay)LV.play().catch(()=>{})})}
+  else if(!navigator.onLine){if(autoplay)toast(t('noNet'));playing=false;renderPlayer();return}
+  else if(NAT&&NAT.streamInfo&&S.noAds!==false){mode='nat';showEl();LV.poster=coverOf(tr);
+    natInfo(tr.id).then(d=>{if(tok!==loadTok)return;
+      if(!d||!d.ok){toast(t('adFallback'));ytLoad(tr,autoplay);return}
+      if(d.title&&(tr.title==='YouTube'||!tr.author)){tr.title=tr.title==='YouTube'?clean(d.title):tr.title;tr.author=tr.author||d.author;save();renderPlayer()}
+      const base='/stream/'+tr.id+'/';
+      if(d.mode==='dash'){dash=true;LV.muted=true;LV.src=base+d.v;LA.src=base+d.a}
+      else if(d.mode==='prog')LV.src=base+d.v;
+      else{dash=true;LA.src=base+d.a}
+      if(autoplay)pPlay()})}
+  else ytLoad(tr,autoplay);
   renderPlayer();if(view==='home')render();else markCur()}
 function markCur(){const k=keyOf(cur());$$('.tr[data-ctx]').forEach(r=>{const a=lists[r.dataset.ctx];r.classList.toggle('cur',!!(a&&a[+r.dataset.i]&&keyOf(a[+r.dataset.i])===k))})}
 function next(auto){if(!S.queue.length)return;
@@ -612,8 +729,16 @@ function onState(e){if(mode!=='yt')return;playing=e.data===1;
     if(d&&tr&&(tr.title==='YouTube'||!tr.author)){tr.title=tr.title==='YouTube'?clean(d.title):tr.title;tr.author=tr.author||d.author;save();markCur();if(view!=='set')render()}}
   if(e.data===0)next(true);renderPlayer();keepOn()}
 function onErr(){if(mode!=='yt')return;toast(t('err'));setTimeout(()=>next(true),900)}
-LV.onplay=()=>{playing=true;renderPlayer();keepOn()};LV.onpause=()=>{playing=false;renderPlayer();keepOn()};
-LV.onended=()=>next(true);LV.onerror=()=>{if(mode==='local'&&LV.getAttribute('src')){toast(t('err'));setTimeout(()=>next(true),900)}};
+const onPP=e=>{if(!isEl()||e.target!==master())return;
+  if(mode==='nat'&&dash&&LV.getAttribute('src')){if(LA.paused&&!LA._w)LV.pause();else if(!LA.paused&&LV.paused)LV.play().catch(()=>{})}
+  if(LA._w)return;playing=!e.target.paused;renderPlayer();keepOn()};
+[LV,LA].forEach(el=>{el.addEventListener('play',onPP);el.addEventListener('pause',onPP);
+  el.addEventListener('ended',e=>{if(isEl()&&e.target===master())next(true)});
+  el.addEventListener('error',e=>{const tg=e.target;if(!isEl()||!tg.getAttribute('src'))return;
+    if(mode==='nat'){const tr=cur();toast(t('adFallback'));if(tr)ytLoad(tr,true)}else if(tg===master()){toast(t('err'));setTimeout(()=>next(true),900)}})});
+LV.addEventListener('waiting',()=>{if(mode==='nat'&&dash&&!LA.paused){LA._w=1;LA.pause()}});
+LV.addEventListener('playing',()=>{if(mode==='nat'&&dash&&LA._w){LA._w=0;LA.play().catch(()=>{})}});
+setInterval(()=>{if(mode==='nat'&&dash&&LV.getAttribute('src')&&!LA.paused&&Math.abs(LV.currentTime-LA.currentTime)>.35)LV.currentTime=LA.currentTime},400);
 LV.onclick=()=>{if(document.body.classList.contains('full')){try{(LV.requestFullscreen||LV.webkitEnterFullscreen).call(LV)}catch(e){}}};
 function toggle(){if(mode==='yt'&&(!P||!ready))return loadCur();playing?pPause():pPlay()}
 function applyQ(){if(P&&ready&&P.setPlaybackQuality)try{P.setPlaybackQuality(S.lowq?'small':'default')}catch(e){}}
@@ -652,7 +777,7 @@ window.vybeBack=()=>{if($('#sheet').classList.contains('on')){closeSheet();retur
   if(view==='pl'){go('lib');return true}if(view!=='home'){go('home');return true}return false};
 window.vybeShared=txt=>{if(/VYBE1:/.test(txt)){importCodeSheet(txt);return}const m=txt.match(/https?:\/\/\S+/);if(!m)return;go('search');setTimeout(()=>{$('#sq').value=m[0];doSearch(m[0])},50)};
 
-document.documentElement.lang=S.lang;render();
+document.documentElement.lang=S.lang;render();setTimeout(fbInit,800);
 const fromHash=()=>{const h=decodeURIComponent(location.hash);if(!/VYBE1:/.test(h))return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>importCodeSheet(h),300)};fromHash();window.addEventListener('hashchange',fromHash);
 if(!NAT&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(cur()){document.body.classList.add('hasp');loadCur(false)}
