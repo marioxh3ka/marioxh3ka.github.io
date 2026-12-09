@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xh3ka · Developer</title>
+<meta name="claude:search" content="Portfolio of an independent developer branded xh3ka. Visitors scroll through a black-and-gold page showing a featured music app running live inside a phone frame, then project cards for trading tools, audio plugins, Android apps and websites. Also known as a developer portfolio or personal showcase site.">
+<meta name="description" content="Mario · xh3ka — sviluppatore indipendente: app Android e web, trading algoritmico MQL5, plugin audio VST.">
+<meta property="og:title" content="xh3ka · Developer">
+<meta property="og:description" content="App Android e web, trading algoritmico, plugin audio. Guarda VYBE, l'app musicale tra YouTube e Spotify.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="../vybe/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident studio showcase, few words, gold on night
+   IDEA: a record sleeve / gold vinyl — the work is the record, projects are tracks
+   PICTURE: VYBE running live inside a phone, a gold vinyl disc spinning behind it
+   COLOUR+TYPE: near-black, gold gradient, warm ivory text; Sora
+   LAYOUT: hero (name + phone), tracklist of projects, stack, contact */
+:root{--bg:#070707;--bg2:#0f0d09;--ink:#f4efe4;--mut:#9a9284;--line:#2a2620;--gold:#d4af37;--g:linear-gradient(135deg,#f6dc8a,#d4af37 45%,#9c7520)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.gold{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:30px;background:var(--g);color:#120d02;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;border:1px solid #3d3218;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:#070707e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0d}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.05em;text-decoration:none;margin-right:auto}
+.nl{display:flex;gap:18px;font-size:14px;color:var(--mut)}.nl a{text-decoration:none}.nl a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:6px 10px;cursor:pointer;min-height:32px}
+.lang button.on{background:var(--g);color:#120d02;font-weight:600}
+@media(max-width:640px){.nl{display:none}}
+</style>
+<nav><div class="wrap"><a class="brand gold" href="#top">xh3ka</a>
+<div class="nl"><a href="#vybe" data-i="n1">VYBE</a><a href="#work" data-i="n2">Progetti</a><a href="#contact" data-i="n3">Contatti</a></div>
+<div class="lang"><button class="on" data-l="it">IT</button><button data-l="en">EN</button></div></div></nav>
+
+<style>
+.hero{position:relative;padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,80px);overflow:hidden;background:radial-gradient(90% 80% at 85% 30%,#2e230a 0%,#0b0906 55%,#070707 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.03;margin:10px 0 18px;font-weight:800;text-wrap:balance}
+.hero p{color:#cfc7b8;max-width:34em;margin:0 0 26px;font-size:17px}
+.tag{display:inline-block;font-size:13px;color:var(--gold);border:1px solid #3d3218;border-radius:20px;padding:4px 12px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:640px;display:grid;place-items:center}
+.disc{position:absolute;width:520px;height:520px;border-radius:50%;right:-120px;top:50%;margin-top:-260px;
+ background:repeating-radial-gradient(circle at 50% 50%,#141108 0 2px,#0c0a06 2px 5px);box-shadow:0 0 0 1px #3d3218,0 30px 80px #000;animation:spin 18s linear infinite}
+.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 14px #0c0a06}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:relative;width:300px;height:620px;border-radius:44px;background:#000;padding:12px;box-shadow:0 0 0 2px #3d3218,0 0 0 9px #14110b,0 40px 90px #000c,0 0 60px #d4af3726}
+.phone iframe{width:390px;height:844px;border:0;border-radius:34px;transform:scale(.7179);transform-origin:0 0;background:#070707}
+.phone .scr{width:276px;height:596px;overflow:hidden;border-radius:34px}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000;z-index:2}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{height:600px}.disc{right:50%;margin-right:-260px;opacity:.6}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag" data-i="tag">Sviluppatore indipendente</span>
+    <h1>Mario · <span class="gold">xh3ka</span><br><span data-i="h1">Creo app che si usano davvero.</span></h1>
+    <p data-i="lead">App Android e web, strumenti di trading algoritmico per MetaTrader e plugin audio per produttori. Dall'idea al prodotto pubblicato, da solo.</p>
+    <div class="ctas"><a class="btn" href="#vybe" data-i="c1">Guarda VYBE</a><a class="btn ghost" href="#contact" data-i="c2">Lavoriamo insieme</a></div>
+  </div>
+  <div class="stage"><div class="disc"></div>
+    <div class="phone"><div class="scr"><iframe src="../vybe-demo/" title="VYBE demo" loading="lazy"></iframe></div></div>
+  </div>
+</div></header>
+
+<style>
+.band{padding:clamp(50px,7vw,100px) 0}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);max-width:40em;margin:0 0 34px;font-size:17px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.fc b{display:block;font-size:17px;margin-bottom:6px}.fc span{color:var(--mut);font-size:14.5px}
+.fc i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#d4af3718;color:var(--gold);font-style:normal;font-weight:800;margin-bottom:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:#cfc7b8}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="vybe"><div class="wrap">
+  <span class="tag" data-i="ft">Progetto in evidenza</span>
+  <h2 style="margin-top:12px"><span class="gold">VYBE</span> — <span data-i="vh">la musica di YouTube, organizzata come Spotify.</span></h2>
+  <p class="sub" data-i="vs">Un'unica app per cercare, guardare e organizzare la musica: video ufficiali, playlist, coda, radio infinita e account sincronizzato tra telefono e computer. Progettata, sviluppata e pubblicata da me, in versione Android e web.</p>
+  <div class="feat">
+    <div class="fc"><i>01</i><b data-i="f1t">Ricerca immediata</b><span data-i="f1">Suggerimenti mentre scrivi, risultati per brani, video, artisti e playlist.</span></div>
+    <div class="fc"><i>02</i><b data-i="f2t">Video stile YouTube</b><span data-i="f2">Pagina video con correlati, riproduzione automatica e modalità solo audio.</span></div>
+    <div class="fc"><i>03</i><b data-i="f3t">Gestione stile Spotify</b><span data-i="f3">Playlist da riordinare trascinando, brani consigliati, mix e timer di spegnimento.</span></div>
+    <div class="fc"><i>04</i><b data-i="f4t">Account e amici</b><span data-i="f4">Registrazione, libreria sincronizzata e invio di playlist ad altri utenti.</span></div>
+    <div class="fc"><i>05</i><b data-i="f5t">Android + Web</b><span data-i="f5">App Android nativa e sito installabile su iPhone, con la stessa interfaccia.</span></div>
+    <div class="fc"><i>06</i><b data-i="f6t">Tre lingue</b><span data-i="f6">Italiano, inglese e spagnolo, con selettore sempre in alto a destra.</span></div>
+  </div>
+  <div class="stack"><span>Android · Java</span><span>WebView</span><span>PWA</span><span>JavaScript</span><span>Firebase Auth + Firestore</span><span>YouTube IFrame API</span><span>Python</span><span>Gradle</span></div>
+  <div class="ctas" style="margin-top:28px"><a class="btn" href="../vybe-demo/" target="_blank" rel="noopener" data-i="open">Apri la demo</a></div>
+</div></section>
+
+<style>
+.work{background:linear-gradient(#070707,#0d0b07)}
+.tracks{border-top:1px solid var(--line)}
+.trk{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.trk .n{font-weight:800;color:var(--gold);font-size:15px}
+.trk h3{margin:0;font-size:22px;line-height:1.2}
+.trk p{margin:0;color:var(--mut);font-size:15px}
+.trk .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.trk .ex span{font-size:12.5px;padding:3px 10px;border-radius:14px;background:#ffffff0a;color:#cfc7b8}
+@media(max-width:700px){.trk{grid-template-columns:40px minmax(0,1fr)}.trk>div:last-child{grid-column:2}}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <h2 data-i="wh">Cosa costruisco</h2>
+  <p class="sub" data-i="ws">Lavoro su tre fronti diversi: per ognuno consegno un prodotto finito, testato e pronto da usare.</p>
+  <div class="tracks">
+    <div class="trk"><span class="n">A1</span><h3 data-i="w1t">Trading algoritmico</h3><div><p data-i="w1">Expert Advisor e indicatori per MetaTrader 5 e TradingView che traducono una strategia in regole precise: gestione del rischio, break-even, filtri di sessione e pannelli di controllo sul grafico.</p><div class="ex"><span>MQL5 / MQL4</span><span>Pine Script v5</span><span>Smart Money Concepts</span><span>XAUUSD</span><span data-i="w1x">Copier segnali Telegram</span></div></div></div>
+    <div class="trk"><span class="n">A2</span><h3 data-i="w2t">Plugin audio</h3><div><p data-i="w2">Plugin VST3 per produttori: mastering automatico, mix della voce, correzione dell'intonazione, generatore di melodie e gain staging.</p><div class="ex"><span>C++ · JUCE</span><span>MasterForge</span><span>VocalForge</span><span>VoxTune</span><span>MelodyForge</span><span>GainForge</span></div></div></div>
+    <div class="trk"><span class="n">A3</span><h3 data-i="w3t">App e siti</h3><div><p data-i="w3">App Android complete (APK) e siti web su misura, anche 3D: dall'interfaccia alla pubblicazione, con account, pagamenti e più lingue.</p><div class="ex"><span>VYBE</span><span data-i="w3a">Shqip · imparare l'albanese</span><span data-i="w3b">Trasforma · allenamento</span><span>PWA</span><span>Shopify</span></div></div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:radial-gradient(80% 120% at 50% 0%,#2e230a,#070707 70%);text-align:center}
+.contact h2{max-width:16em;margin:0 auto 14px}
+.contact .sub{margin:0 auto 30px}
+footer{padding:28px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid #ffffff0d}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2><span data-i="ch">Hai un'idea? Te la costruisco.</span></h2>
+  <p class="sub" data-i="cs">App, siti, bot di trading o plugin audio: scrivimi cosa ti serve e ti rispondo con tempi e prezzo.</p>
+  <div class="ctas" style="justify-content:center"><a class="btn" href="https://github.com/marioxh3ka" target="_blank" rel="noopener">GitHub · marioxh3ka</a></div>
+</div></section>
+<footer>© <span id="yr"></span> Mario · xh3ka</footer>
+
+<script>
+{
+const T={en:{n1:'VYBE',n2:'Projects',n3:'Contact',tag:'Independent developer',h1:'I build apps people actually use.',lead:'Android and web apps, algorithmic trading tools for MetaTrader and audio plugins for producers. From idea to shipped product, on my own.',c1:'See VYBE',c2:'Work with me',ft:'Featured project',vh:'YouTube’s music, organized like Spotify.',vs:'One app to search, watch and organize music: official videos, playlists, queue, endless radio and an account synced between phone and computer. Designed, built and shipped by me, for Android and the web.',
+f1t:'Instant search',f1:'Suggestions as you type, results for songs, videos, artists and playlists.',f2t:'YouTube-style video',f2:'Watch page with related videos, autoplay and audio-only mode.',f3t:'Spotify-style library',f3:'Drag-to-reorder playlists, recommended songs, mixes and a sleep timer.',f4t:'Accounts and friends',f4:'Sign-up, synced library and sending playlists to other users.',f5t:'Android + Web',f5:'Native Android app and an installable website for iPhone, same interface.',f6t:'Three languages',f6:'Italian, English and Spanish, with the switcher always top right.',open:'Open the demo',
+wh:'What I build',ws:'I work on three fronts; for each one I deliver a finished, tested product that is ready to use.',w1t:'Algorithmic trading',w1:'Expert Advisors and indicators for MetaTrader 5 and TradingView that turn a strategy into precise rules: risk management, break-even, session filters and on-chart control panels.',w1x:'Telegram signal copier',
+w2t:'Audio plugins',w2:'VST3 plugins for producers: automatic mastering, vocal mixing, pitch correction, a melody generator and gain staging.',w3t:'Apps and websites',w3:'Complete Android apps (APK) and custom websites, including 3D: from interface to launch, with accounts, payments and multiple languages.',w3a:'Shqip · learn Albanian',w3b:'Trasforma · workout',
+ch:'Got an idea? I’ll build it.',cs:'Apps, websites, trading bots or audio plugins: tell me what you need and I’ll reply with timing and price.'}};
+const IT={};document.querySelectorAll('[data-i]').forEach(e=>IT[e.dataset.i]=e.textContent);T.it=IT;
+const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('xh3ka.lang',l)}catch(x){}};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+let l0='it';try{l0=localStorage.getItem('xh3ka.lang')||(navigator.language||'it').slice(0,2)}catch(x){}
+if(l0==='en')set('en');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
