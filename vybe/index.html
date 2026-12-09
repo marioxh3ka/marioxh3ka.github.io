@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>VYBE by xh3ka</title>
+<meta name="description" content="VYBE by xh3ka: tutta la musica di YouTube con video ufficiali, organizzata come Spotify. Playlist, preferiti, coda e condivisione.">
+<meta name="theme-color" content="#070707">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VYBE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070707;--bg2:#111;--card:#161513;--line:#2a2620;--ink:#f4efe4;--mut:#9a9284;--gold:#d4af37;--gold2:#f6dc8a;--gold3:#9c7520;
+--g:linear-gradient(135deg,#f6dc8a,#d4af37 45%,#9c7520);--nav:64px;--bar:64px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Sora,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;font-size:16px}
+svg{width:22px;height:22px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(#070707 70%,#07070700)}
+.logo{display:flex;align-items:baseline;gap:6px;margin-right:auto}
+.logo b{font-weight:800;font-size:24px;letter-spacing:.06em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{color:var(--mut);font-size:11px}
+.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{padding:6px 9px;font-size:12px;color:var(--mut)}
+.lang button.on{background:var(--g);color:#120d02;font-weight:600}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.ib:active{background:#ffffff14}
+/* views */
+main{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 66px) 16px calc(var(--nav) + var(--safe) + 24px)}
+body.hasp main{padding-bottom:calc(var(--nav) + var(--bar) + var(--safe) + 140px)}
+.view{display:none}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:28px;line-height:1.1;margin:6px 0 16px;font-weight:800}
+h2{font-size:19px;margin:24px 0 12px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.hero{position:relative;border-radius:22px;padding:22px 20px;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#3a2c0c 0%,#140f05 45%,#0b0a08 100%);border:1px solid #3a2f17}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid #d4af3733;box-shadow:0 0 0 22px #d4af3712,0 0 0 48px #d4af370a}
+.hero p{color:var(--mut);margin:0 0 16px;max-width:28em;position:relative;z-index:1}
+.hero h1{position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:30px;background:var(--g);color:#120d02;font-weight:600;min-height:44px;position:relative;z-index:1}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.tile{flex:none;width:148px;scroll-snap-align:start;text-align:left}
+.tile .im{width:148px;height:148px;border-radius:14px;background:#1b1914 center/cover;position:relative;box-shadow:0 8px 20px #0008}
+.tile .im::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff12}
+.tile b{display:block;margin-top:8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:10px;overflow:hidden;min-height:56px;text-align:left;border:1px solid #ffffff08}
+.chip .im{width:56px;height:56px;background:#222 center/cover;flex:none}
+.chip b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-right:8px}
+.cover{width:56px;height:56px;display:grid;place-items:center;background:var(--g);color:#120d02}
+/* track list */
+.tr{display:flex;align-items:center;gap:12px;padding:8px 0;width:100%;text-align:left}
+.tr .im{width:52px;height:52px;border-radius:8px;background:#222 center/cover;flex:none;position:relative}
+.tr .tx{flex:1;overflow:hidden}
+.tr b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr span{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr.cur b{color:var(--gold2)}
+.tr.cur .im::after{content:"";position:absolute;inset:0;border-radius:8px;background:#0009 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4af37' d='M4 10h3v10H4zm6-6h3v16h-3zm6 9h3v7h-3z'/%3E%3C/svg%3E") center/24px no-repeat}
+.more{width:40px;height:44px;display:grid;place-items:center;color:var(--mut)}
+/* search */
+.sbox{display:flex;align-items:center;gap:10px;background:#f4efe4;color:#111;border-radius:12px;padding:0 12px;height:50px}
+.sbox input{flex:1;border:0;outline:0;background:none;color:#111;height:100%}
+.note{color:var(--mut);font-size:13px;padding:14px;border:1px dashed var(--line);border-radius:12px;margin-top:14px}
+.note a,.link{color:var(--gold2);text-decoration:underline}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.cat{height:92px;border-radius:12px;padding:12px;font-weight:800;font-size:16px;text-align:left;position:relative;overflow:hidden}
+.cat::after{content:"";position:absolute;right:-18px;bottom:-18px;width:76px;height:76px;border-radius:50%;background:#ffffff22}
+/* library */
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{padding:8px 14px;border-radius:20px;border:1px solid var(--line);font-size:13px}
+.seg button.on{background:var(--g);color:#120d02;border-color:transparent;font-weight:600}
+.phead{display:flex;gap:16px;align-items:flex-end;margin-bottom:14px}
+.phead .cv{width:120px;height:120px;border-radius:12px;background:var(--g);display:grid;place-items:center;color:#120d02;flex:none;box-shadow:0 12px 30px #d4af3722;background-size:cover;background-position:center}
+.phead .cv svg{width:48px;height:48px}
+.acts{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.play{width:56px;height:56px;border-radius:50%;background:var(--g);color:#120d02;display:grid;place-items:center;margin-left:auto;box-shadow:0 8px 24px #d4af3740}
+.play svg{width:28px;height:28px}
+.empty{color:var(--mut);text-align:center;padding:36px 10px}
+/* settings */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.fld{width:100%;height:48px;border-radius:10px;border:1px solid var(--line);background:#0c0b09;color:var(--ink);padding:0 12px;outline:0}
+.fld:focus{border-color:var(--gold)}
+ol{padding-left:20px;color:var(--mut);font-size:13px;margin:10px 0 0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.tg{width:48px;height:28px;border-radius:14px;background:#333;position:relative;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:var(--gold)}.tg.on::after{left:23px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;height:calc(var(--nav) + var(--safe));padding-bottom:var(--safe);background:linear-gradient(#07070700,#070707 30%)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--mut)}
+nav button.on{color:var(--gold2)}
+/* mini bar */
+#bar{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + var(--safe));z-index:41;height:var(--bar);border-radius:12px;background:linear-gradient(90deg,#2a210d,#15120b);border:1px solid #3d3218;display:none;align-items:center;gap:6px;padding:0 6px 0 12px;overflow:hidden}
+body.hasp #bar{display:flex}body.full #bar{display:none}
+#bar .tx{flex:1;overflow:hidden;cursor:pointer}
+#bar b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar i{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
+/* player wrap (always visible while a track is loaded) */
+#pw{position:fixed;z-index:60;right:12px;bottom:calc(var(--nav) + var(--bar) + var(--safe) + 10px);width:200px;height:113px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 10px 30px #000c,0 0 0 1px #d4af3755;display:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+body.hasp #pw{display:block}
+body.full #pw{right:16px;left:16px;width:auto;height:auto;aspect-ratio:16/9;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64px);border-radius:16px}
+#pw iframe,#yt{width:100%;height:100%;border:0;display:block}
+#pw .ex{position:absolute;inset:0;background:transparent}
+body.full #pw .ex{display:none}
+/* full player */
+#full{position:fixed;inset:0;z-index:55;background:radial-gradient(130% 70% at 50% 0%,#3b2d0d,#0b0906 60%);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(var(--safe) + 8px);overflow:hidden}
+#queue{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+body.full #full{display:flex}
+.fh{display:flex;align-items:center;justify-content:space-between;height:44px}
+.fh small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.slot{width:100%;aspect-ratio:16/9;margin:8px 0 20px;flex:none}
+.ft{display:flex;align-items:center;gap:10px}
+.ft .tx{flex:1;overflow:hidden}
+.ft b{display:block;font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft span{color:var(--mut)}
+.like.on{color:var(--gold)}
+.prog{margin:18px 0 4px;-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#ffffff2a var(--p,0%));outline:0}
+.prog::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px #d4af37}
+.tm{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}
+.ctl .ib{width:48px;height:48px}
+.ctl .ib.on{color:var(--gold)}
+.ctl .big{width:72px;height:72px;border-radius:50%;background:var(--g);color:#120d02;display:grid;place-items:center;box-shadow:0 10px 30px #d4af3755}
+.ctl .big svg{width:34px;height:34px}
+.rep1{position:relative}.rep1::after{content:"1";position:absolute;font-size:9px;font-weight:800;top:10px;right:9px}
+.qh{margin-top:20px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+/* desktop */
+@media (min-width:900px){
+ nav{top:0;bottom:0;right:auto;width:220px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;padding:84px 12px 12px;background:#0d0c0a;border-right:1px solid var(--line)}
+ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 14px;font-size:15px;border-radius:10px}
+ nav button.on{background:#d4af3714}
+ header{left:0;padding-left:24px;padding-right:24px;z-index:45}
+ main{left:220px;padding:84px 32px 40px}
+ body.hasp main{padding-bottom:120px}
+ .view{max-width:1100px}
+ .row{flex-wrap:wrap;overflow:visible}
+ .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bar{left:232px;right:356px;bottom:12px;height:72px}
+ #pw{right:16px;bottom:12px;width:328px;height:184px}
+ body.full #full{left:220px}
+ body.full #pw{left:calc(220px + max(24px,(100vw - 220px - 760px)/2));right:auto;width:min(760px,calc(100vw - 268px))}
+ #full>*{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+ #full .slot{max-width:760px}
+ .sheet{left:50%;right:auto;width:480px;transform:translate(-50%,105%);bottom:24px;border-radius:20px;border:1px solid #3d3218}
+ .sheet.on{transform:translate(-50%,0)}
+ .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* sheet + dialogs + toast */
+#scrim{position:fixed;inset:0;background:#000a;z-index:80;display:none}
+#scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:#15130f;border-radius:20px 20px 0 0;border-top:1px solid #3d3218;padding:10px 12px calc(var(--safe) + 14px);transform:translateY(105%);transition:transform .25s;max-height:75vh;overflow-y:auto}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 10px}
+.sheet .it{display:flex;align-items:center;gap:14px;width:100%;padding:12px 8px;min-height:48px;text-align:left;border-radius:10px}
+.sheet .it:active{background:#ffffff10}
+.sheet .it svg{color:var(--gold)}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-20px);opacity:0;z-index:99;background:#f4efe4;color:#111;padding:10px 16px;border-radius:24px;font-size:13px;font-weight:600;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{width:28px;height:28px;border:3px solid #333;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sample{font-size:11px;color:var(--mut);margin-top:-6px;margin-bottom:10px}
+.dlb{width:13px;height:13px;color:var(--gold);vertical-align:-2px;margin-right:4px}
+.badge{font-style:normal;display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:6px;background:#d4af3722;color:var(--gold2);margin-right:6px;vertical-align:1px}
+.job{display:flex;align-items:center;gap:12px;padding:8px 0}
+.job .tx{flex:1;overflow:hidden}.job b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .pb{height:4px;border-radius:2px;background:#ffffff1a;margin-top:6px;overflow:hidden}.job .pb i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.job small{color:var(--mut);font-size:12px}
+.fmt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 8px;min-height:52px;text-align:left;border-radius:10px}
+.fmt:active{background:#ffffff10}.fmt svg{color:var(--gold)}.fmt small{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fsec{font-size:12px;color:var(--mut);padding:10px 8px 2px;text-transform:uppercase;letter-spacing:.06em}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.tools .btn{padding:10px 14px;font-size:13px;min-height:40px}
+textarea.fld{height:110px;padding:10px 12px;resize:none;font-size:14px}
+#lv{width:100%;height:100%;display:none;background:#000;object-fit:contain}
+
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 3h2v18H4zm5 0h2v18H9zm5.2.6 1.9-.6 5.6 17.2-1.9.6z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zm11 0h3v14h-3z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></symbol>
+<symbol id="i-shuf" viewBox="0 0 24 24"><path d="M16 3h5v5l-1.8-1.8-4.4 4.4-1.4-1.4 4.4-4.4zM3 5.4 4.4 4 20 19.6 18.6 21zM14.6 13.2l1.4-1.4 3.2 3.2L21 13.2V18h-4.8l1.8-1.8zM3 19.6l6.2-6.2 1.4 1.4L4.4 21z"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 10.6 19.7C5.4 15 2 12 2 8.4 2 5.4 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.4 22 8.4c0 3.6-3.4 6.6-8.6 11.3z"/></symbol>
+<symbol id="i-heart-o" viewBox="0 0 24 24"><path d="M16.6 3c-1.7 0-3.4.8-4.6 2.1C10.8 3.8 9.1 3 7.4 3 4.4 3 2 5.4 2 8.4c0 3.6 3.4 6.6 8.6 11.3L12 21l1.4-1.3C18.6 15 22 12 22 8.4 22 5.4 19.6 3 16.6 3zm-4.5 15.2-.1.1-.1-.1C7.1 14 4 11.2 4 8.4 4 6.4 5.5 5 7.4 5c1.5 0 3 1 3.6 2.4h2C13.6 6 15.1 5 16.6 5 18.5 5 20 6.4 20 8.4c0 2.8-3.1 5.6-7.9 9.8z"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 6h13v2H3zm0 5h13v2H3zm0 5h9v2H3zm14-1v-4l5 3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h12v2H3zm0 6h12v2H3zm14 0v-6h2v4h2v2z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8s0-3.3-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zm3-4h6l1 2h4v2H4V5h4z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a1 1 0 1 1 1.4 1.4l-3 3a1 1 0 0 1-1.4 0zM7 17a3 3 0 0 1 0-4.2L9.2 10.6 7.8 9.2 5.6 11.4a5 5 0 0 0 7 7l2.2-2.2-1.4-1.4L11.2 17A3 3 0 0 1 7 17zm11.4-11.4a5 5 0 0 0-7 0L9.2 7.8l1.4 1.4L12.8 7A3 3 0 0 1 17 11.2l-2.2 2.2 1.4 1.4 2.2-2.2a5 5 0 0 0 0-7z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8zM19.7 7.1a1 1 0 0 0 0-1.4l-1.4-1.4a1 1 0 0 0-1.4 0l-1.3 1.3 2.8 2.8z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5l-7 4a3 3 0 1 0 0 6l7 4A3 3 0 1 0 18 16z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M10 3v11.6A4 4 0 1 0 12 18V8h6V3z"/></symbol>
+<symbol id="i-vid" viewBox="0 0 24 24"><path d="M3 5h13a1 1 0 0 1 1 1v3.5l4-3v11l-4-3V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm4 1h2v5h2l-3 3-3-3h2z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></symbol>
+</svg>
+
+<header>
+  <div class="logo"><b>VYBE</b><small>by xh3ka</small></div>
+  <div class="lang" id="lang"></div>
+  <button class="ib" id="gear" aria-label="Impostazioni"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<main id="main">
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-search"></section>
+  <section class="view" id="v-lib"></section>
+  <section class="view" id="v-pl"></section>
+  <section class="view" id="v-set"></section>
+</main>
+
+<div id="bar">
+  <div class="tx" id="barTx"><b id="barT"></b><span id="barA"></span></div>
+  <button class="ib" id="barLike"><svg><use href="#i-heart-o"/></svg></button>
+  <button class="ib" id="barPlay"><svg><use href="#i-play"/></svg></button>
+  <button class="ib" id="barNext"><svg><use href="#i-next"/></svg></button>
+  <i id="barP"></i>
+</div>
+
+<div id="full">
+  <div class="fh">
+    <button class="ib" id="fClose"><svg><use href="#i-down"/></svg></button>
+    <small id="fFrom"></small>
+    <button class="ib" id="fMore"><svg><use href="#i-dots"/></svg></button>
+  </div>
+  <div class="slot"></div>
+  <div class="ft"><div class="tx"><b id="fT"></b><span id="fA"></span></div><button class="ib like" id="fLike"><svg><use href="#i-heart-o"/></svg></button></div>
+  <input type="range" class="prog" id="seek" min="0" max="1000" value="0">
+  <div class="tm"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <div class="ctl">
+    <button class="ib" id="shuf"><svg><use href="#i-shuf"/></svg></button>
+    <button class="ib" id="prev"><svg style="width:30px;height:30px"><use href="#i-prev"/></svg></button>
+    <button class="big" id="pp"><svg><use href="#i-play"/></svg></button>
+    <button class="ib" id="next"><svg style="width:30px;height:30px"><use href="#i-next"/></svg></button>
+    <button class="ib" id="rep"><svg><use href="#i-rep"/></svg></button>
+  </div>
+  <div class="qh"><span id="qTitle"></span><button class="link" id="qClear"></button></div>
+  <div id="queue"></div>
+</div>
+
+<div id="pw"><div id="ytw" style="width:100%;height:100%"><div id="yt"></div></div><video id="lv" playsinline preload="metadata"></video><div class="ex" id="pwEx"></div></div>
+
+<nav>
+  <button class="on" data-v="home"><svg><use href="#i-home"/></svg><span data-i="home"></span></button>
+  <button data-v="search"><svg><use href="#i-search"/></svg><span data-i="search"></span></button>
+  <button data-v="lib"><svg><use href="#i-lib"/></svg><span data-i="lib"></span></button>
+</nav>
+
+<div id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+const NAT=window.Android;
+const thumb=id=>NAT?`/thumb/${id}.jpg`:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const NOTE="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7520"/></linearGradient></defs><rect width="100" height="100" fill="#14110a"/><path d="M42 22v38a12 12 0 1 0 8 11V38h20V22z" fill="url(#g)"/></svg>');
+const coverOf=tr=>tr&&tr.id?thumb(tr.id):NOTE;
+const ic=n=>`<svg><use href="#i-${n}"/></svg>`;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const mb=b=>b>0?(b/1048576).toLocaleString(undefined,{maximumFractionDigits:b<1048576*10?1:0})+' MB':'';
+const clean=t=>String(t||'').replace(/\s*[\(\[](official|offizielles|video ufficiale|videoclip|lyric|lyrics|audio|music video|official music video|official video|official audio|visualizer|hd|4k|remastered[^\)\]]*)[^\)\]]*[\)\]]/ig,'').replace(/\s{2,}/g,' ').trim();
+const uid=()=>Math.random().toString(36).slice(2,9);
+const keyOf=tr=>tr?(tr.uri||tr.id):'';
+
+/* ---------- i18n ---------- */
+const L={
+it:{home:'Home',apkNote:'I download da YouTube in audio o video sono disponibili nell’app Android VYBE (APK).',emptyDlWeb:'Nessun file. Importa i tuoi brani audio e video dal dispositivo.',savedWeb:'I file importati restano salvati in questo browser.',linkCopied:'Link copiato',install:'Installa VYBE sul telefono: dal menu del browser scegli “Aggiungi a schermata Home”.',search:'Cerca',lib:'Libreria',hi:['Buonanotte','Buongiorno','Buon pomeriggio','Buonasera'],heroP:'Tutta la musica di YouTube, con video ufficiali, organizzata come su Spotify: playlist, preferiti, coda e download.',start:'Inizia ad ascoltare',trend:'Hit globali',recent:'Ascoltati di recente',sample:'Selezione iniziale di brani famosi: cerca per aggiungere i tuoi.',ph:'Artisti, brani, link YouTube o codice VYBE',nokey:'Per cercare serve una chiave gratuita di YouTube Data API. Puoi comunque incollare qui un link YouTube o un codice VYBE.',setkey:'Inseriscila nelle Impostazioni',browse:'Sfoglia',results:'Risultati',noRes:'Nessun risultato',likes:'Brani che ti piacciono',playlists:'Playlist',playlist:'Playlist',newpl:'Nuova playlist',plname:'Nome della playlist',cancel:'Annulla',save:'Salva',tracks:'brani',emptyPl:'Ancora nessun brano. Cerca una canzone e usa ⋯ → Aggiungi a playlist.',emptyLikes:'Tocca il cuore su un brano per salvarlo qui.',playNext:'Riproduci dopo',addQ:'Aggiungi alla coda',like:'Mi piace',unlike:'Rimuovi da Mi piace',addPl:'Aggiungi a playlist',remPl:'Rimuovi dalla playlist',remQ:'Rimuovi dalla coda',openYt:'Apri su YouTube',rename:'Rinomina',delPl:'Elimina playlist',added:'Aggiunto',addedQ:'Aggiunto alla coda',liked:'Aggiunto ai Mi piace',unliked:'Rimosso dai Mi piace',nowPl:'In riproduzione',queue:'In coda',clear:'Svuota',settings:'Impostazioni',apiKey:'Chiave YouTube Data API v3',keyHow:'Come ottenerla gratis (2 minuti):',k1:'Apri console.cloud.google.com e crea un progetto.',k2:'Cerca “YouTube Data API v3” e premi Abilita.',k3:'Credenziali → Crea credenziali → Chiave API.',k4:'Copia la chiave e incollala qui sopra.',quota:'Quota gratuita: circa 100 ricerche al giorno.',screen:'Tieni lo schermo acceso durante la riproduzione',data:'Dati',reset:'Cancella cronologia',saved:'Salvato',err:'Video non disponibile, passo al successivo',errNet:'Errore di rete o chiave non valida',from:'Da',quality:'Qualità video ridotta in streaming',about:'Lo streaming usa il player ufficiale di YouTube. I download sono per uso personale.',
+dl:'Scarica',dlTitle:'Scegli il formato',audio:'Audio',video:'Video',fast:'veloce',dlStart:'Download avviato',dlDone:'Scaricato',dlErr:'Download non riuscito',dlCanc:'Download annullato',loadingF:'Cerco i formati disponibili…',noFmt:'Formati non disponibili per questo video',downloads:'Scaricati',all:'Tutti',importF:'Importa dal telefono',shareFile:'Invia file',del:'Elimina',emptyDl:'Nessun file. Su un brano tocca ⋯ → Scarica, oppure importa i file che hai già.',sharePl:'Condividi playlist',shareLib:'Condividi libreria',importCode:'Importa codice',codePh:'Incolla qui il codice VYBE ricevuto',importBtn:'Importa',imported:'Importato',badCode:'Codice non valido',shareMsg:'Ti mando la mia musica su VYBE. Apri l’app, vai in Libreria → Importa codice e incolla:',noNet:'Sei offline e questo brano non è scaricato',saveIn:'I file scaricati vanno nelle cartelle Musica/VYBE e Film/VYBE del telefono.',copied:'Codice copiato',onlyApp:'Il download funziona nell’app Android.',downloading:'In download',offline:'Offline',willGet:'Riceverai',plN:'playlist',filesAdded:'File aggiunti',downloaded:'Scaricato',mood:['Pop','Hip-Hop','Reggaeton','Rap italiano','Balkan','Lo-fi','Afro','Dance']},
+en:{home:'Home',apkNote:'YouTube downloads (audio or video) are available in the VYBE Android app (APK).',emptyDlWeb:'No files yet. Import your audio and video files from this device.',savedWeb:'Imported files stay saved in this browser.',linkCopied:'Link copied',install:'Install VYBE on your phone: in the browser menu choose “Add to Home screen”.',search:'Search',lib:'Library',hi:['Good night','Good morning','Good afternoon','Good evening'],heroP:'All of YouTube’s music, with official videos, organized like Spotify: playlists, likes, queue and downloads.',start:'Start listening',trend:'Global hits',recent:'Recently played',sample:'Starter selection of famous songs: search to add your own.',ph:'Artists, songs, YouTube link or VYBE code',nokey:'Search needs a free YouTube Data API key. You can still paste a YouTube link or a VYBE code here.',setkey:'Add it in Settings',browse:'Browse',results:'Results',noRes:'No results',likes:'Liked songs',playlists:'Playlists',playlist:'Playlist',newpl:'New playlist',plname:'Playlist name',cancel:'Cancel',save:'Save',tracks:'songs',emptyPl:'No songs yet. Search a song and use ⋯ → Add to playlist.',emptyLikes:'Tap the heart on a song to save it here.',playNext:'Play next',addQ:'Add to queue',like:'Like',unlike:'Remove from Liked',addPl:'Add to playlist',remPl:'Remove from playlist',remQ:'Remove from queue',openYt:'Open on YouTube',rename:'Rename',delPl:'Delete playlist',added:'Added',addedQ:'Added to queue',liked:'Added to Liked',unliked:'Removed from Liked',nowPl:'Now playing',queue:'Up next',clear:'Clear',settings:'Settings',apiKey:'YouTube Data API v3 key',keyHow:'How to get it free (2 minutes):',k1:'Open console.cloud.google.com and create a project.',k2:'Search “YouTube Data API v3” and press Enable.',k3:'Credentials → Create credentials → API key.',k4:'Copy the key and paste it above.',quota:'Free quota: about 100 searches per day.',screen:'Keep screen on while playing',data:'Data',reset:'Clear history',saved:'Saved',err:'Video unavailable, skipping',errNet:'Network error or invalid key',from:'From',quality:'Lower streaming video quality',about:'Streaming uses the official YouTube player. Downloads are for personal use.',
+dl:'Download',dlTitle:'Choose format',audio:'Audio',video:'Video',fast:'fast',dlStart:'Download started',dlDone:'Downloaded',dlErr:'Download failed',dlCanc:'Download cancelled',loadingF:'Looking for available formats…',noFmt:'No formats available for this video',downloads:'Downloads',all:'All',importF:'Import from phone',shareFile:'Send file',del:'Delete',emptyDl:'No files yet. On a song tap ⋯ → Download, or import files you already have.',sharePl:'Share playlist',shareLib:'Share library',importCode:'Import code',codePh:'Paste the VYBE code you received',importBtn:'Import',imported:'Imported',badCode:'Invalid code',shareMsg:'Here is my music on VYBE. Open the app, go to Library → Import code and paste:',noNet:'You are offline and this song is not downloaded',saveIn:'Downloads go to the Music/VYBE and Movies/VYBE folders on your phone.',copied:'Code copied',onlyApp:'Downloads work in the Android app.',downloading:'Downloading',offline:'Offline',willGet:'You will get',plN:'playlists',filesAdded:'Files added',downloaded:'Downloaded',mood:['Pop','Hip-Hop','Reggaeton','Italian rap','Balkan','Lo-fi','Afro','Dance']},
+es:{home:'Inicio',apkNote:'Las descargas de YouTube (audio o video) están en la app Android VYBE (APK).',emptyDlWeb:'Aún no hay archivos. Importa tus audios y videos desde este dispositivo.',savedWeb:'Los archivos importados se guardan en este navegador.',linkCopied:'Enlace copiado',install:'Instala VYBE en tu teléfono: en el menú del navegador elige “Añadir a pantalla de inicio”.',search:'Buscar',lib:'Biblioteca',hi:['Buenas noches','Buenos días','Buenas tardes','Buenas noches'],heroP:'Toda la música de YouTube, con videos oficiales, organizada como Spotify: playlists, favoritos, cola y descargas.',start:'Empieza a escuchar',trend:'Éxitos globales',recent:'Escuchado recientemente',sample:'Selección inicial de canciones famosas: busca para añadir las tuyas.',ph:'Artistas, canciones, enlace de YouTube o código VYBE',nokey:'Para buscar necesitas una clave gratuita de YouTube Data API. Igualmente puedes pegar un enlace de YouTube o un código VYBE.',setkey:'Añádela en Ajustes',browse:'Explorar',results:'Resultados',noRes:'Sin resultados',likes:'Canciones que te gustan',playlists:'Playlists',playlist:'Playlist',newpl:'Nueva playlist',plname:'Nombre de la playlist',cancel:'Cancelar',save:'Guardar',tracks:'canciones',emptyPl:'Aún no hay canciones. Busca una y usa ⋯ → Añadir a playlist.',emptyLikes:'Toca el corazón en una canción para guardarla aquí.',playNext:'Reproducir después',addQ:'Añadir a la cola',like:'Me gusta',unlike:'Quitar de Me gusta',addPl:'Añadir a playlist',remPl:'Quitar de la playlist',remQ:'Quitar de la cola',openYt:'Abrir en YouTube',rename:'Renombrar',delPl:'Eliminar playlist',added:'Añadido',addedQ:'Añadido a la cola',liked:'Añadido a Me gusta',unliked:'Quitado de Me gusta',nowPl:'Reproduciendo',queue:'A continuación',clear:'Vaciar',settings:'Ajustes',apiKey:'Clave YouTube Data API v3',keyHow:'Cómo obtenerla gratis (2 minutos):',k1:'Abre console.cloud.google.com y crea un proyecto.',k2:'Busca “YouTube Data API v3” y pulsa Habilitar.',k3:'Credenciales → Crear credenciales → Clave de API.',k4:'Copia la clave y pégala arriba.',quota:'Cuota gratuita: unas 100 búsquedas al día.',screen:'Mantener la pantalla encendida',data:'Datos',reset:'Borrar historial',saved:'Guardado',err:'Video no disponible, saltando',errNet:'Error de red o clave no válida',from:'De',quality:'Menor calidad de video en streaming',about:'El streaming usa el reproductor oficial de YouTube. Las descargas son para uso personal.',
+dl:'Descargar',dlTitle:'Elige el formato',audio:'Audio',video:'Video',fast:'rápido',dlStart:'Descarga iniciada',dlDone:'Descargado',dlErr:'Descarga fallida',dlCanc:'Descarga cancelada',loadingF:'Buscando formatos disponibles…',noFmt:'No hay formatos disponibles para este video',downloads:'Descargas',all:'Todo',importF:'Importar del teléfono',shareFile:'Enviar archivo',del:'Eliminar',emptyDl:'Aún no hay archivos. En una canción toca ⋯ → Descargar, o importa los que ya tienes.',sharePl:'Compartir playlist',shareLib:'Compartir biblioteca',importCode:'Importar código',codePh:'Pega aquí el código VYBE recibido',importBtn:'Importar',imported:'Importado',badCode:'Código no válido',shareMsg:'Te paso mi música en VYBE. Abre la app, ve a Biblioteca → Importar código y pega:',noNet:'Estás sin conexión y esta canción no está descargada',saveIn:'Las descargas van a las carpetas Música/VYBE y Películas/VYBE del teléfono.',copied:'Código copiado',onlyApp:'Las descargas funcionan en la app Android.',downloading:'Descargando',offline:'Sin conexión',willGet:'Recibirás',plN:'playlists',filesAdded:'Archivos añadidos',downloaded:'Descargado',mood:['Pop','Hip-Hop','Reggaetón','Rap italiano','Balkan','Lo-fi','Afro','Dance']}};
+const MOODCOL=['#d4af37','#b2452f','#2f7d6d','#4b3f8f','#8c5a1e','#3d5a73','#a0662a','#7a2f55'];
+const MOODQ=['pop hits','hip hop hits','reggaeton hits','rap italiano','balkan music','lofi music','afrobeats','dance hits'];
+
+/* ---------- state ---------- */
+const SAMPLE=[['kJQP7kiw5Fk','Despacito','Luis Fonsi ft. Daddy Yankee'],['JGwWNGJdvx8','Shape of You','Ed Sheeran'],['4NRXx6U8ABQ','Blinding Lights','The Weeknd'],['OPf0YbXqDm0','Uptown Funk','Mark Ronson ft. Bruno Mars'],['fJ9rUzIMcZQ','Bohemian Rhapsody','Queen'],['60ItHLz5WEA','Faded','Alan Walker'],['RgKAFK5djSk','See You Again','Wiz Khalifa ft. Charlie Puth'],['hT_nvWreIhg','Counting Stars','OneRepublic'],['YQHsXMglC9A','Hello','Adele'],['pRpeEdMmmQ0','Waka Waka','Shakira'],['2Vv-BfVoq4g','Perfect','Ed Sheeran'],['9bZkp7q19f0','Gangnam Style','PSY']].map(([id,title,author])=>({id,title,author}));
+const KEY='vybe.v1';
+let S={lang:'it',apiKey:'',likes:[],playlists:[],recent:[],files:[],queue:[],idx:-1,shuffle:false,repeat:0,screen:true,lowq:false,from:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(S.files))S.files=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>(L[S.lang]||L.it)[k];
+const isLiked=tr=>S.likes.some(x=>keyOf(x)===keyOf(tr));
+const cur=()=>S.queue[S.idx];
+const hasDl=id=>id&&S.files.some(f=>f.id===id);
+const localFor=tr=>!tr?null:tr.uri?tr:(tr.id&&(S.files.find(f=>f.id===tr.id&&f.kind==='video')||S.files.find(f=>f.id===tr.id)))||null;
+const mediaUrl=u=>'/media?u='+encodeURIComponent(u);
+/* web: files stored in IndexedDB */
+let dbp=null;const db=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('vybe-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const idb=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const tx=d.transaction('f',mode),st=tx.objectStore('f'),rq=fn(st);tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)}));
+const idbPut=(k,v)=>idb('readwrite',st=>st.put(v,k)),idbGet=k=>idb('readonly',st=>st.get(k)),idbDel=k=>idb('readwrite',st=>st.delete(k));
+let curObj=null;
+async function srcFor(loc){if(loc.uri.startsWith('idb:')){const b=await idbGet(loc.uri.slice(4)).catch(()=>null);if(!b)return '';if(curObj)URL.revokeObjectURL(curObj);curObj=URL.createObjectURL(b);return curObj}return mediaUrl(loc.uri)}
+const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='audio/*,video/*';fileIn.multiple=true;fileIn.style.display='none';document.body.appendChild(fileIn);
+fileIn.onchange=async()=>{const fs=[...fileIn.files];fileIn.value='';const out=[];
+  for(const f of fs){const k=uid();try{await idbPut(k,f);out.push({uri:'idb:'+k,name:f.name,mime:f.type||'audio/mpeg',size:f.size})}catch(e){}}
+  if(out.length)window.__picked(out)};
+let wl=null;
+
+/* ---------- http (native bridge avoids CORS) ---------- */
+const cbs={};let cbn=0;
+window.__http=(id,code,body)=>{const f=cbs[id];delete cbs[id];f&&f(code,body)};
+function get(url){return new Promise((res,rej)=>{
+  const done=(c,b)=>{let j=null;try{j=JSON.parse(b)}catch(e){} (c>=200&&c<300&&j)?res(j):rej(j||c)};
+  if(NAT&&NAT.httpGet){const id=++cbn;cbs[id]=done;NAT.httpGet(id,url)}
+  else fetch(url).then(r=>r.text().then(b=>done(r.status,b))).catch(()=>done(0,''));
+})}
+const openExt=u=>{if(NAT&&NAT.openUrl)NAT.openUrl(u);else window.open(u,'_blank')};
+
+/* ---------- toast / sheet / dialog ---------- */
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function sheet(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');$('#scrim').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=closeSheet;
+function ask(title,val,ok){sheet(`<div style="padding:6px 8px 4px"><b style="font-size:17px">${esc(title)}</b><input class="fld" id="askIn" style="margin:14px 0" value="${esc(val||'')}" maxlength="60"><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="askNo">${t('cancel')}</button><button class="btn" id="askOk">${t('save')}</button></div></div>`);
+  const i=$('#askIn');setTimeout(()=>i.focus(),250);$('#askNo').onclick=closeSheet;
+  const go=()=>{const v=i.value.trim();if(v){closeSheet();ok(v)}};$('#askOk').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
+
+/* ---------- rendering helpers ---------- */
+function sub(tr){if(tr.kind)return `<em class="badge">${tr.kind==='video'?'VIDEO':'AUDIO'}</em>${esc([mb(tr.size),tr.author].filter(Boolean).join(' · '))}`;
+  return (hasDl(tr.id)?`<svg class="dlb"><use href="#i-dl"/></svg>`:'')+esc(tr.author||'YouTube')}
+function trRow(tr,ctx,i){const c=cur()&&keyOf(cur())===keyOf(tr);
+  return `<div class="tr${c?' cur':''}" data-ctx="${ctx}" data-i="${i}"><div class="im" style="background-image:url('${coverOf(tr)}')"></div><div class="tx"><b>${esc(tr.title)}</b><span>${sub(tr)}</span></div><button class="more" data-more="${i}" aria-label="menu">${ic('dots')}</button></div>`}
+const lists={};
+function bindRows(root){root.querySelectorAll('.tr[data-ctx]').forEach(r=>{
+  r.onclick=e=>{const ctx=r.dataset.ctx,i=+r.dataset.i,arr=lists[ctx];if(!arr)return;
+    if(e.target.closest('.more')){trackMenu(arr[i],ctx,i);return}
+    if(ctx==='queue'){S.idx=i;loadCur();return}
+    playList(arr,i,ctx)}})}
+function tile(tr,ctx,i){return `<button class="tile" data-ctx="${ctx}" data-i="${i}"><div class="im" style="background-image:url('${coverOf(tr)}')"></div><b>${esc(tr.title)}</b><span>${esc(tr.author||'')}</span></button>`}
+function bindTiles(root){root.querySelectorAll('.tile').forEach(b=>b.onclick=()=>playList(lists[b.dataset.ctx],+b.dataset.i,b.dataset.ctx))}
+const ctxName=ctx=>ctx==='likes'?t('likes'):ctx.startsWith('pl:')?(S.playlists.find(p=>p.id===ctx.slice(3))||{}).name||'':ctx==='trend'?t('trend'):ctx==='recent'?t('recent'):ctx==='search'?t('results'):ctx==='files'?t('downloads'):'';
+
+/* ---------- views ---------- */
+let view='home',plOpen=null,results=[],lastQ='',libTab='pl',fileFilter='all';
+function go(v){view=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='pl'&&b.dataset.v==='lib')));render();$('#main').scrollTop=0}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#gear').onclick=()=>go('set');
+
+function render(){
+  $('#lang').innerHTML=['it','en','es'].map(l=>`<button class="${S.lang===l?'on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
+  $$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();document.documentElement.lang=S.lang;render();renderPlayer()});
+  $$('nav [data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  ({home:rHome,search:rSearch,lib:rLib,pl:rPl,set:rSet})[view]()}
+
+function plCards(){return [{id:'likes',name:t('likes'),n:S.likes.length}].concat(S.playlists.map(p=>({id:'pl:'+p.id,name:p.name,n:p.tracks.length,img:p.tracks[0]&&coverOf(p.tracks[0])})))}
+function rHome(){const h=new Date().getHours(),g=t('hi')[h<5?0:h<12?1:h<18?2:3];
+  lists.trend=SAMPLE;lists.recent=S.recent.slice(0,12);lists.homefiles=S.files.slice(0,12);
+  const pls=plCards();if(S.files.length)pls.splice(1,0,{id:'files',name:t('downloads'),n:S.files.length});
+  $('#v-home').innerHTML=`<div class="hero"><h1>${g}</h1><p>${t('heroP')}</p><button class="btn" id="hStart">${ic('play')}${t('start')}</button></div>
+  <div class="grid2" style="margin-top:16px">${pls.slice(0,6).map(p=>`<button class="chip" data-pl="${p.id}">${p.img?`<div class="im" style="background-image:url('${p.img}')"></div>`:`<div class="cover">${ic(p.id==='likes'?'heart':p.id==='files'?'dl':'list')}</div>`}<b>${esc(p.name)}</b></button>`).join('')}</div>
+  ${S.recent.length?`<h2>${t('recent')}</h2><div class="row">${lists.recent.map((x,i)=>tile(x,'recent',i)).join('')}</div>`:''}
+  ${S.files.length?`<h2>${t('downloads')}</h2><div class="row">${lists.homefiles.map((x,i)=>tile(x,'homefiles',i)).join('')}</div>`:''}
+  <h2>${t('trend')}</h2><p class="sample">${t('sample')}</p><div class="row">${SAMPLE.map((x,i)=>tile(x,'trend',i)).join('')}</div>`;
+  $('#hStart').onclick=()=>{const src=S.likes.length?['likes',S.likes]:['trend',SAMPLE];playList(src[1],0,src[0])};
+  $$('#v-home .chip').forEach(c=>c.onclick=()=>{if(c.dataset.pl==='files'){libTab='dl';go('lib')}else openPl(c.dataset.pl)});
+  bindTiles($('#v-home'))}
+
+function rSearch(){
+  $('#v-search').innerHTML=`<h1>${t('search')}</h1><form class="sbox" id="sf">${ic('search')}<input id="sq" placeholder="${esc(t('ph'))}" value="${esc(lastQ)}" enterkeyhint="search" autocomplete="off"></form>
+  ${S.apiKey?'':`<div class="note">${t('nokey')} <a href="#" id="goSet">${t('setkey')}</a></div>`}
+  <div id="sres"></div>`;
+  $('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#sq').value)};
+  const gs=$('#goSet');if(gs)gs.onclick=e=>{e.preventDefault();go('set')};
+  showResults()}
+function showResults(){const r=$('#sres');if(!r)return;
+  if(results==='load'){r.innerHTML='<div class="spin"></div>';return}
+  if(results.length){lists.search=results;r.innerHTML=`<h2>${t('results')}</h2>`+results.map((x,i)=>trRow(x,'search',i)).join('');bindRows(r);return}
+  if(lastQ&&S.apiKey){r.innerHTML=`<div class="empty">${t('noRes')}</div>`;return}
+  r.innerHTML=`<h2>${t('browse')}</h2><div class="cats">${t('mood').map((m,i)=>`<button class="cat" style="background:${MOODCOL[i]}" data-q="${MOODQ[i]}">${esc(m)}</button>`).join('')}</div>`;
+  r.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{$('#sq').value=b.textContent;doSearch(b.dataset.q,b.textContent)})}
+
+function parseYt(s){s=s.trim();let m;
+  const pl=(m=s.match(/[?&]list=([\w-]{10,})/))&&m[1];
+  const v=(m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/))&&m[1];
+  return (pl||v)?{pl,v}:null}
+async function doSearch(q,label){q=q.trim();if(!q)return;
+  if(/VYBE1:/.test(q)){importCodeSheet(q);return}
+  lastQ=label||q;
+  const link=parseYt(q);
+  if(link){
+    if(link.pl&&S.apiKey){return importPl(link.pl)}
+    if(link.v){const tr={id:link.v,title:'YouTube',author:''};
+      const wu=encodeURIComponent('https://www.youtube.com/watch?v='+link.v);try{const o=await get('https://www.youtube.com/oembed?format=json&url='+wu);tr.title=clean(o.title);tr.author=o.author_name||''}catch(e){try{const o=await get('https://noembed.com/embed?url='+wu);if(o.title){tr.title=clean(o.title);tr.author=o.author_name||''}}catch(e2){}}
+      results=[tr];showResults();return}
+  }
+  if(!S.apiKey){toast(t('setkey'));return}
+  results='load';showResults();
+  try{const j=await get(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=30&q=${encodeURIComponent(q)}&key=${encodeURIComponent(S.apiKey)}`);
+    results=(j.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>({id:x.id.videoId,title:clean(dec(x.snippet.title)),author:dec(x.snippet.channelTitle).replace(/ - Topic$|VEVO$/,'').trim()}))}
+  catch(e){results=[];toast(t('errNet'))}
+  showResults()}
+async function importPl(pid){results='load';showResults();
+  try{let items=[],tok='';
+    for(let p=0;p<4;p++){const j=await get(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${pid}&key=${encodeURIComponent(S.apiKey)}${tok?'&pageToken='+tok:''}`);
+      items=items.concat(j.items||[]);tok=j.nextPageToken;if(!tok)break}
+    const tracks=items.map(x=>x.snippet).filter(s=>s.resourceId&&s.title!=='Private video'&&s.title!=='Deleted video').map(s=>({id:s.resourceId.videoId,title:clean(dec(s.title)),author:dec(s.videoOwnerChannelTitle||'').replace(/ - Topic$|VEVO$/,'').trim()}));
+    const p={id:uid(),name:'YouTube Mix '+(S.playlists.length+1),tracks};S.playlists.push(p);save();toast(t('imported')+' · '+tracks.length);results=[];openPl('pl:'+p.id)}
+  catch(e){results=[];toast(t('errNet'));showResults()}}
+
+/* ---------- library ---------- */
+function rLib(){
+  const seg=`<div class="seg"><button class="${libTab==='pl'?'on':''}" data-t="pl">${t('playlists')}</button><button class="${libTab==='dl'?'on':''}" data-t="dl">${t('downloads')}${S.files.length?' · '+S.files.length:''}</button></div>`;
+  let body='';
+  if(libTab==='pl'){
+    body=`<div class="tools"><button class="btn ghost" id="lShare">${ic('share')}${t('shareLib')}</button><button class="btn ghost" id="lCode">${ic('code')}${t('importCode')}</button></div>`+
+    plCards().map(p=>`<button class="tr" data-pl="${p.id}"><div class="im" style="${p.img?`background-image:url('${p.img}')`:'background:var(--g);display:grid;place-items:center;color:#120d02'}">${p.img?'':ic(p.id==='likes'?'heart':'list')}</div><div class="tx"><b>${esc(p.name)}</b><span>${t('playlist')} · ${p.n} ${t('tracks')}</span></div></button>`).join('')+
+    `<button class="tr" id="addPl2"><div class="im" style="display:grid;place-items:center;border:1px dashed var(--gold3);color:var(--gold)">${ic('plus')}</div><div class="tx"><b>${t('newpl')}</b></div></button>`;
+  }else{
+    const fl=S.files.filter(f=>fileFilter==='all'||f.kind===fileFilter);lists.files=fl;
+    const js=Object.entries(jobs);
+    body=`<div class="tools"><button class="btn ghost" id="lImp">${ic('phone')}${t('importF')}</button>${fl.length?`<button class="btn" id="lPlay">${ic('play')}${t('start')}</button>`:''}</div>
+    <div class="seg" style="margin-bottom:6px">${['all','audio','video'].map(k=>`<button class="${fileFilter===k?'on':''}" data-f="${k}">${t(k)}</button>`).join('')}</div>
+    ${js.length?`<h2 style="margin-top:12px">${t('downloading')}</h2>`+js.map(([id,j])=>`<div class="job" id="job${id}"><div class="im" style="width:44px;height:44px;border-radius:8px;flex:none;background:#222 url('${coverOf(j.tr)}') center/cover"></div><div class="tx"><b>${esc(j.tr.title)}</b><small>${esc(j.label)} · <span class="pc">${j.pct>=0?j.pct+'%':'…'}</span></small><div class="pb"><i style="width:${Math.max(2,j.pct)}%"></i></div></div><button class="ib" data-cancel="${id}" aria-label="${t('cancel')}">${ic('x')}</button></div>`).join(''):''}
+    <div id="flist" style="margin-top:8px">${fl.length?fl.map((x,i)=>trRow(x,'files',i)).join(''):`<div class="empty">${NAT?t('emptyDl'):t('emptyDlWeb')}</div>`}</div>
+    <p style="color:var(--mut);font-size:12px">${NAT?t('saveIn'):t('savedWeb')}</p>`;
+  }
+  $('#v-lib').innerHTML=`<h1 style="display:flex;justify-content:space-between;align-items:center">${t('lib')}<button class="ib" id="addPl">${ic('plus')}</button></h1>`+seg+body;
+  $$('#v-lib [data-t]').forEach(b=>b.onclick=()=>{libTab=b.dataset.t;render()});
+  $('#addPl').onclick=()=>newPl();
+  if(libTab==='pl'){
+    $$('#v-lib [data-pl]').forEach(b=>b.onclick=()=>openPl(b.dataset.pl));
+    $('#addPl2').onclick=()=>newPl();
+    $('#lShare').onclick=()=>shareCode({v:1,p:[packPl(t('likes'),S.likes)].concat(S.playlists.map(p=>packPl(p.name,p.tracks))).filter(p=>p.t.length)});
+    $('#lCode').onclick=()=>importCodeSheet('');
+  }else{
+    $$('#v-lib [data-f]').forEach(b=>b.onclick=()=>{fileFilter=b.dataset.f;render()});
+    $('#lImp').onclick=()=>NAT&&NAT.pickFiles?NAT.pickFiles():fileIn.click();
+    const lp=$('#lPlay');if(lp)lp.onclick=()=>playList(lists.files,0,'files');
+    $$('#v-lib [data-cancel]').forEach(b=>b.onclick=()=>NAT&&NAT.cancel(+b.dataset.cancel));
+    bindRows($('#flist'));
+  }}
+function newPl(then){ask(t('plname'),t('newpl')+' '+(S.playlists.length+1),n=>{const p={id:uid(),name:n,tracks:[]};S.playlists.push(p);save();then?then(p):render()})}
+function openPl(id){plOpen=id;go('pl')}
+function plTracks(id){return id==='likes'?S.likes:((S.playlists.find(p=>'pl:'+p.id===id)||{}).tracks||[])}
+function rPl(){const id=plOpen,tr=plTracks(id);lists[id]=tr;const isL=id==='likes';
+  $('#v-pl').innerHTML=`<div class="phead"><div class="cv" style="${tr[0]&&!isL?`background-image:url('${coverOf(tr[0])}')`:''}">${tr[0]&&!isL?'':ic(isL?'heart':'list')}</div><div><small style="color:var(--mut)">${t('playlist')}</small><h1 style="margin:2px 0 4px">${esc(ctxName(id))}</h1><span style="color:var(--mut);font-size:13px">${tr.length} ${t('tracks')}</span></div></div>
+  <div class="acts"><button class="ib" id="plShare" aria-label="${t('sharePl')}">${ic('share')}</button>${isL?'':`<button class="ib" id="plMore">${ic('dots')}</button>`}<button class="ib" id="plShuf" style="color:${S.shuffle?'var(--gold)':'inherit'}">${ic('shuf')}</button><button class="play" id="plPlay">${ic('play')}</button></div>
+  <div id="plList">${tr.length?tr.map((x,i)=>trRow(x,id,i)).join(''):`<div class="empty">${isL?t('emptyLikes'):t('emptyPl')}</div>`}</div>`;
+  bindRows($('#plList'));
+  $('#plPlay').onclick=()=>tr.length&&playList(tr,S.shuffle?Math.floor(Math.random()*tr.length):0,id);
+  $('#plShuf').onclick=()=>{S.shuffle=!S.shuffle;save();render();renderPlayer()};
+  $('#plShare').onclick=()=>shareCode({v:1,p:[packPl(ctxName(id),tr)]});
+  const pm=$('#plMore');if(pm)pm.onclick=()=>{const p=S.playlists.find(p=>'pl:'+p.id===id);
+    sheet(`<button class="it" id="mRen">${ic('edit')}${t('rename')}</button><button class="it" id="mSh">${ic('share')}${t('sharePl')}</button><button class="it" id="mDel">${ic('trash')}${t('delPl')}</button>`);
+    $('#mRen').onclick=()=>{closeSheet();setTimeout(()=>ask(t('rename'),p.name,n=>{p.name=n;save();render()}),260)};
+    $('#mSh').onclick=()=>{closeSheet();shareCode({v:1,p:[packPl(p.name,p.tracks)]})};
+    $('#mDel').onclick=()=>{S.playlists=S.playlists.filter(x=>x!==p);save();closeSheet();go('lib')}}}
+
+function rSet(){$('#v-set').innerHTML=`<h1>${t('settings')}</h1>
+  <div class="card"><label for="key">${t('apiKey')}</label><input class="fld" id="key" value="${esc(S.apiKey)}" placeholder="AIza..." autocomplete="off" spellcheck="false">
+  <button class="btn" id="kSave" style="margin-top:12px">${t('save')}</button>
+  <p style="margin:14px 0 0;font-size:13px">${t('keyHow')}</p><ol><li>${t('k1')} <a href="#" class="link" id="gcl">↗</a></li><li>${t('k2')}</li><li>${t('k3')}</li><li>${t('k4')}</li></ol><p style="color:var(--mut);font-size:12px">${t('quota')}</p></div>
+  <div class="card"><div class="sw"><span>${t('screen')}</span><button class="tg ${S.screen?'on':''}" id="tgS"></button></div><div class="sw"><span>${t('quality')}</span><button class="tg ${S.lowq?'on':''}" id="tgQ"></button></div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">${NAT?t('saveIn'):t('savedWeb')}</p></div>${NAT?'':`<div class="card"><p style="margin:0 0 8px">${t('install')}</p><p style="color:var(--mut);font-size:13px;margin:0 0 12px">${t('apkNote')}</p><a class="btn" href="VYBE-xh3ka-v1.1.apk" download style="text-decoration:none">${ic('dl')}APK Android</a></div>`}
+  <div class="card"><label>${t('data')}</label><button class="btn ghost" id="rst">${ic('trash')}${t('reset')}</button><p style="color:var(--mut);font-size:12px;margin:14px 0 0">${t('about')}</p><p style="color:var(--gold3);font-size:12px;margin:8px 0 0">VYBE ${NAT?'1.1':'Web 1.1'} · xh3ka</p></div>`;
+  $('#kSave').onclick=()=>{S.apiKey=$('#key').value.trim();save();toast(t('saved'))};
+  $('#gcl').onclick=e=>{e.preventDefault();openExt('https://console.cloud.google.com/apis/library/youtube.googleapis.com')};
+  $('#tgS').onclick=()=>{S.screen=!S.screen;save();keepOn();render()};
+  $('#tgQ').onclick=()=>{S.lowq=!S.lowq;save();applyQ();render()};
+  $('#rst').onclick=()=>{S.recent=[];save();toast(t('saved'))}}
+
+/* ---------- sharing codes ---------- */
+const packPl=(n,tr)=>({n,t:tr.filter(x=>x.id).map(x=>[x.id,x.title,x.author||''])});
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function shareCode(obj){if(!obj.p.length||!obj.p.some(p=>p.t.length)){toast(t('emptyPl'));return}
+  const code='VYBE1:'+b64e(JSON.stringify(obj)),text=t('shareMsg')+'\n\n'+code;
+  if(NAT&&NAT.shareText){NAT.shareText(text);return}
+  const link=location.origin+location.pathname+'#'+code;
+  if(navigator.share)navigator.share({title:'VYBE',text:t('shareMsg').split('.')[0]+'.',url:link}).catch(()=>{});
+  else{try{navigator.clipboard.writeText(link).then(()=>toast(t('linkCopied')),()=>copyBox(link))}catch(e){copyBox(link)}}}
+function copyBox(v){sheet(`<div style="padding:6px 8px"><textarea class="fld" readonly>${esc(v)}</textarea></div>`)}
+function parseCode(txt){const m=String(txt).match(/VYBE1:([A-Za-z0-9_\-]+)/);if(!m)return null;
+  try{const o=JSON.parse(b64d(m[1]));if(!o||!Array.isArray(o.p))return null;
+    return o.p.filter(p=>p&&Array.isArray(p.t)).map(p=>({name:String(p.n||t('playlist')).slice(0,60),tracks:p.t.filter(x=>Array.isArray(x)&&/^[\w-]{11}$/.test(x[0])).map(x=>({id:x[0],title:String(x[1]||'YouTube').slice(0,200),author:String(x[2]||'').slice(0,120)}))})).filter(p=>p.tracks.length)}catch(e){return null}}
+function importCodeSheet(prefill){
+  const show=pls=>{const n=pls.reduce((a,p)=>a+p.tracks.length,0);
+    sheet(`<div style="padding:6px 8px"><b style="font-size:17px">${t('importCode')}</b><p style="color:var(--mut);margin:8px 0 12px">${t('willGet')}: ${pls.length} ${t('plN')} · ${n} ${t('tracks')}</p>${pls.map(p=>`<div class="tr" style="padding:4px 0"><div class="im" style="background-image:url('${coverOf(p.tracks[0])}')"></div><div class="tx"><b>${esc(p.name)}</b><span>${p.tracks.length} ${t('tracks')}</span></div></div>`).join('')}<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="icNo">${t('cancel')}</button><button class="btn" id="icOk">${t('importBtn')}</button></div></div>`);
+    $('#icNo').onclick=closeSheet;
+    $('#icOk').onclick=()=>{pls.forEach(p=>{let nm=p.name,k=2;while(S.playlists.some(x=>x.name===nm))nm=p.name+' '+k++;S.playlists.push({id:uid(),name:nm,tracks:p.tracks})});save();closeSheet();toast(t('imported'));libTab='pl';go('lib')}};
+  const pre=parseCode(prefill);if(pre){show(pre);return}
+  sheet(`<div style="padding:6px 8px"><b style="font-size:17px">${t('importCode')}</b><textarea class="fld" id="icIn" style="margin:14px 0" placeholder="${esc(t('codePh'))}"></textarea><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="icNo">${t('cancel')}</button><button class="btn" id="icGo">${t('importBtn')}</button></div></div>`);
+  $('#icNo').onclick=closeSheet;
+  $('#icGo').onclick=()=>{const p=parseCode($('#icIn').value);p?show(p):toast(t('badCode'))}}
+
+/* ---------- downloads ---------- */
+const jobs={};let jobN=0;const fcbs={};let fn=0;
+window.__fmt=(cb,d)=>{const f=fcbs[cb];delete fcbs[cb];f&&f(d)};
+function dlSheet(tr){if(!(NAT&&NAT.ytFormats)){toast(t('onlyApp'));return}
+  sheet(`<b style="display:block;padding:6px 8px 2px;font-size:17px">${t('dlTitle')}</b><div style="color:var(--mut);font-size:13px;padding:0 8px">${esc(tr.title)}</div><div class="spin"></div><p style="text-align:center;color:var(--mut);font-size:13px;margin-top:-14px">${t('loadingF')}</p>`);
+  const id=++fn;fcbs[id]=d=>{if(!$('#sheet').classList.contains('on'))return;
+    if(!d||!d.ok||(!d.audio.length&&!d.video.length)){sheet(`<div class="empty">${t('noFmt')}${d&&d.msg?`<br><small>${esc(d.msg)}</small>`:''}</div>`);return}
+    const A=d.audio.map(f=>({k:'audio',itag:f.itag,label:`M4A · ${f.kbps} kbps`,size:f.size})),V=d.video.map(f=>({k:'video',itag:f.itag,label:`MP4 · ${f.h}p${f.fps>30?f.fps:''}${f.prog?' · '+t('fast'):''}`,size:f.size}));
+    const all=A.concat(V);
+    sheet(`<b style="display:block;padding:6px 8px 2px;font-size:17px">${t('dlTitle')}</b><div style="color:var(--mut);font-size:13px;padding:0 8px 4px">${esc(tr.title)}</div>
+    ${A.length?`<div class="fsec">${t('audio')}</div>`+A.map(f=>`<button class="fmt" data-n="${all.indexOf(f)}">${ic('note')}<span>${f.label}</span><small>${mb(f.size)}</small></button>`).join(''):''}
+    ${V.length?`<div class="fsec">${t('video')}</div>`+V.map(f=>`<button class="fmt" data-n="${all.indexOf(f)}">${ic('vid')}<span>${f.label}</span><small>${mb(f.size)}</small></button>`).join(''):''}`);
+    $$('#sheet .fmt').forEach(b=>b.onclick=()=>{const f=all[+b.dataset.n];closeSheet();startDl(tr,f)})};
+  NAT.ytFormats(id,tr.id)}
+function startDl(tr,f){const id=++jobN;jobs[id]={tr:{id:tr.id,title:tr.title,author:tr.author},kind:f.k,label:f.label,pct:0};
+  NAT.download(id,tr.id,f.k,f.itag,(tr.author&&!tr.title.includes(tr.author)?tr.author+' - ':'')+tr.title);
+  toast(t('dlStart'));if(view==='lib'&&libTab==='dl')render()}
+window.__dl=(id,d)=>{const j=jobs[id];if(!j)return;
+  if(d.state==='progress'){j.pct=d.pct;const el=$('#job'+id);if(el){el.querySelector('.pb i').style.width=Math.max(2,d.pct)+'%';el.querySelector('.pc').textContent=d.pct>=0?d.pct+'%':mb(d.bytes)}return}
+  delete jobs[id];
+  if(d.state==='done'){S.files.unshift({lid:uid(),id:j.tr.id,title:j.tr.title,author:j.tr.author,kind:j.kind,uri:d.uri,mime:d.mime,size:d.size,date:Date.now()});save();toast(t('dlDone')+' · '+j.tr.title)}
+  else if(d.state==='cancelled')toast(t('dlCanc'));
+  else toast(t('dlErr')+(d.msg?' · '+d.msg:''));
+  if(view!=='set')render()};
+window.__picked=list=>{if(!list||!list.length)return;
+  list.forEach(f=>{if(S.files.some(x=>x.uri===f.uri))return;S.files.unshift({lid:uid(),title:String(f.name||'VYBE').replace(/\.[^.]+$/,''),author:'',kind:/^video/.test(f.mime)?'video':'audio',uri:f.uri,mime:f.mime,size:f.size,date:Date.now()})});
+  save();toast(t('filesAdded')+' · '+list.length);libTab='dl';go('lib')};
+async function webSend(tr){if(!tr.uri.startsWith('idb:'))return;const b=await idbGet(tr.uri.slice(4)).catch(()=>null);if(!b)return;
+  const ext=(b.name&&b.name.includes('.'))?b.name.slice(b.name.lastIndexOf('.')):'',f=new File([b],b.name||tr.title+ext,{type:tr.mime||b.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:tr.title});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function delFile(f){if(NAT&&NAT.deleteFile)NAT.deleteFile(f.uri);if(f.uri.startsWith('idb:'))idbDel(f.uri.slice(4)).catch(()=>{});S.files=S.files.filter(x=>x.uri!==f.uri);
+  const strip=a=>a.filter(x=>x.uri!==f.uri);S.likes=strip(S.likes);S.playlists.forEach(p=>p.tracks=strip(p.tracks));S.recent=strip(S.recent);save()}
+
+/* ---------- menus ---------- */
+function trackMenu(tr,ctx,i){const inPl=ctx.startsWith('pl:'),liked=isLiked(tr),local=!!tr.uri;
+  sheet(`<div class="tr" style="padding:4px 8px 10px"><div class="im" style="background-image:url('${coverOf(tr)}')"></div><div class="tx"><b>${esc(tr.title)}</b><span>${sub(tr)}</span></div></div>
+  ${NAT&&!local&&tr.id?`<button class="it" data-a="dl">${ic('dl')}${t('dl')}${hasDl(tr.id)?` <small style="margin-left:auto;color:var(--gold2)">${t('downloaded')}</small>`:''}</button>`:''}
+  <button class="it" data-a="next">${ic('queue')}${t('playNext')}</button><button class="it" data-a="q">${ic('list')}${t('addQ')}</button>
+  <button class="it" data-a="like">${ic(liked?'heart':'heart-o')}${liked?t('unlike'):t('like')}</button><button class="it" data-a="pl">${ic('plus')}${t('addPl')}</button>
+  ${local?`<button class="it" data-a="send">${ic('share')}${t('shareFile')}</button>`:''}
+  ${inPl?`<button class="it" data-a="rem">${ic('trash')}${t('remPl')}</button>`:''}${ctx==='queue'?`<button class="it" data-a="remq">${ic('trash')}${t('remQ')}</button>`:''}
+  ${local&&ctx==='files'?`<button class="it" data-a="del">${ic('trash')}${t('del')}</button>`:''}
+  ${tr.id?`<button class="it" data-a="yt">${ic('yt')}${t('openYt')}</button>`:''}`);
+  $$('#sheet .it').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    if(a==='dl'){dlSheet(tr);return}
+    if(a==='pl'){plPick(tr);return}
+    if(a==='next'){if(S.idx<0)playList([tr],0,'');else{S.queue.splice(S.idx+1,0,{...tr});toast(t('addedQ'))}}
+    if(a==='q'){if(S.idx<0)playList([tr],0,'');else{S.queue.push({...tr});toast(t('addedQ'))}}
+    if(a==='like')toggleLike(tr);
+    if(a==='send'){if(NAT&&NAT.shareFile)NAT.shareFile(tr.uri,tr.mime||'*/*',tr.title);else webSend(tr)}
+    if(a==='rem'){const p=S.playlists.find(p=>'pl:'+p.id===ctx);p.tracks.splice(i,1)}
+    if(a==='remq'){S.queue.splice(i,1);if(i<S.idx)S.idx--;else if(i===S.idx){S.idx--;next(true)}}
+    if(a==='del')delFile(tr);
+    if(a==='yt')openExt('https://www.youtube.com/watch?v='+tr.id);
+    save();closeSheet();render();renderPlayer()})}
+function plPick(tr){sheet(`<b style="display:block;padding:6px 8px 8px;font-size:17px">${t('addPl')}</b><button class="it" data-p="new">${ic('plus')}${t('newpl')}</button>`+S.playlists.map(p=>`<button class="it" data-p="${p.id}">${ic('list')}${esc(p.name)} <small style="color:var(--mut);margin-left:auto">${p.tracks.length}</small></button>`).join(''));
+  $$('#sheet .it').forEach(b=>b.onclick=()=>{const add=p=>{if(!p.tracks.some(x=>keyOf(x)===keyOf(tr)))p.tracks.push({...tr});save();toast(t('added')+' · '+p.name);render()};
+    if(b.dataset.p==='new'){closeSheet();setTimeout(()=>newPl(add),260)}else{add(S.playlists.find(p=>p.id===b.dataset.p));closeSheet()}})}
+function toggleLike(tr){if(!tr)return;if(isLiked(tr)){S.likes=S.likes.filter(x=>keyOf(x)!==keyOf(tr));toast(t('unliked'))}else{S.likes.unshift({...tr});toast(t('liked'))}save();renderPlayer();if(view!=='search')render()}
+
+/* ---------- player: YouTube stream or local file ---------- */
+let P=null,ready=false,pending=null,playing=false,seeking=false,mode='yt';
+const LV=$('#lv');
+window.onYouTubeIframeAPIReady=()=>{};
+function ensurePlayer(cb){if(P){ready?cb():(pending=cb);return}
+  if(!window.YT||!YT.Player){if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+    window.onYouTubeIframeAPIReady=()=>ensurePlayer(cb);return}
+  pending=cb;
+  P=new YT.Player('yt',{width:'100%',height:'100%',host:'https://www.youtube.com',playerVars:{playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,origin:location.origin,widget_referrer:location.href},
+    events:{onReady:()=>{ready=true;applyQ();const f=pending;pending=null;f&&f()},onStateChange:onState,onError:onErr}})}
+const pCur=()=>mode==='local'?LV.currentTime||0:(P&&ready&&P.getCurrentTime?P.getCurrentTime():0);
+const pDur=()=>mode==='local'?(isFinite(LV.duration)?LV.duration:0):(P&&ready&&P.getDuration?P.getDuration():0);
+const pSeek=s=>{if(mode==='local')LV.currentTime=s;else if(P&&ready)P.seekTo(s,true)};
+const pPlay=()=>{if(mode==='local')LV.play().catch(()=>{});else if(P&&ready)P.playVideo()};
+const pPause=()=>{if(mode==='local')LV.pause();else if(P&&ready)P.pauseVideo()};
+function playList(arr,i,ctx){if(!arr||!arr.length)return;S.queue=arr.map(x=>({...x}));S.idx=i;S.from=ctx||'';save();loadCur()}
+function loadCur(autoplay=true){const tr=cur();if(!tr)return;document.body.classList.add('hasp');
+  S.recent=[tr].concat(S.recent.filter(x=>keyOf(x)!==keyOf(tr))).slice(0,30);save();
+  const loc=localFor(tr);
+  if(loc){mode='local';if(P&&ready)P.pauseVideo();$('#ytw').style.display='none';LV.style.display='block';LV.poster=coverOf(loc);srcFor(loc).then(u=>{if(keyOf(cur())!==keyOf(tr)||!u)return;LV.src=u;if(autoplay)LV.play().catch(()=>{})})}
+  else{if(!navigator.onLine){if(autoplay)toast(t('noNet'));mode='yt';playing=false;renderPlayer();return}
+    mode='yt';LV.pause();LV.removeAttribute('src');LV.load();LV.style.display='none';$('#ytw').style.display='block';
+    ensurePlayer(()=>{autoplay?P.loadVideoById({videoId:tr.id}):P.cueVideoById(tr.id);applyQ()})}
+  renderPlayer();if(view==='home')render();else markCur()}
+function markCur(){const k=keyOf(cur());$$('.tr[data-ctx]').forEach(r=>{const a=lists[r.dataset.ctx];r.classList.toggle('cur',!!(a&&a[+r.dataset.i]&&keyOf(a[+r.dataset.i])===k))})}
+function next(auto){if(!S.queue.length)return;
+  if(auto&&S.repeat===2){pSeek(0);pPlay();return}
+  if(S.shuffle&&S.queue.length>1){let n;do{n=Math.floor(Math.random()*S.queue.length)}while(n===S.idx);S.idx=n}
+  else if(S.idx<S.queue.length-1)S.idx++;
+  else if(S.repeat===1||!auto)S.idx=0;
+  else{playing=false;renderPlayer();return}
+  save();loadCur()}
+function prev(){if(pCur()>4){pSeek(0);return}if(S.idx>0){S.idx--;save();loadCur()}else pSeek(0)}
+function onState(e){if(mode!=='yt')return;playing=e.data===1;
+  if(e.data===1){const d=P.getVideoData&&P.getVideoData(),tr=cur();
+    if(d&&tr&&(tr.title==='YouTube'||!tr.author)){tr.title=tr.title==='YouTube'?clean(d.title):tr.title;tr.author=tr.author||d.author;save();markCur();if(view!=='set')render()}}
+  if(e.data===0)next(true);renderPlayer();keepOn()}
+function onErr(){if(mode!=='yt')return;toast(t('err'));setTimeout(()=>next(true),900)}
+LV.onplay=()=>{playing=true;renderPlayer();keepOn()};LV.onpause=()=>{playing=false;renderPlayer();keepOn()};
+LV.onended=()=>next(true);LV.onerror=()=>{if(mode==='local'&&LV.getAttribute('src')){toast(t('err'));setTimeout(()=>next(true),900)}};
+LV.onclick=()=>{if(document.body.classList.contains('full')){try{(LV.requestFullscreen||LV.webkitEnterFullscreen).call(LV)}catch(e){}}};
+function toggle(){if(mode==='yt'&&(!P||!ready))return loadCur();playing?pPause():pPlay()}
+function applyQ(){if(P&&ready&&P.setPlaybackQuality)try{P.setPlaybackQuality(S.lowq?'small':'default')}catch(e){}}
+function keepOn(){const on=!!(S.screen&&playing);if(NAT&&NAT.keepScreenOn){NAT.keepScreenOn(on);return}
+  try{if(on&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wl=l;l.onrelease=()=>{wl=null}}).catch(()=>{});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepOn()});
+
+function renderPlayer(){const tr=cur();if(!tr)return;const lk=isLiked(tr),loc=localFor(tr);
+  $('#barT').textContent=$('#fT').textContent=tr.title;
+  $('#barA').textContent=(loc?t('offline')+' · ':'')+(tr.author||(tr.kind?tr.kind.toUpperCase():'YouTube'));$('#fA').textContent=tr.author||'';
+  const pi=playing?'pause':'play';$('#barPlay').innerHTML=ic(pi);$('#pp').innerHTML=ic(pi);
+  $('#barLike').innerHTML=$('#fLike').innerHTML=ic(lk?'heart':'heart-o');$('#barLike').classList.add('like');$('#barLike').classList.toggle('on',lk);$('#fLike').classList.toggle('on',lk);
+  $('#shuf').classList.toggle('on',S.shuffle);const r=$('#rep');r.classList.toggle('on',S.repeat>0);r.classList.toggle('rep1',S.repeat===2);
+  $('#fFrom').textContent=S.from?t('from')+' · '+ctxName(S.from):t('nowPl');
+  $('#qTitle').textContent=t('queue');$('#qClear').textContent=t('clear');
+  lists.queue=S.queue;const q=$('#queue');q.innerHTML=S.queue.map((x,i)=>i>S.idx?trRow(x,'queue',i):'').join('');bindRows(q);
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:tr.title,artist:tr.author||'',artwork:[{src:coverOf(tr),sizes:'480x360',type:'image/jpeg'}]});
+    navigator.mediaSession.setActionHandler('nexttrack',()=>next());navigator.mediaSession.setActionHandler('previoustrack',prev)}catch(e){}}}
+setInterval(()=>{if(S.idx<0)return;const d=pDur(),c=pCur(),p=d?c/d:0;
+  $('#barP').style.width=(p*100)+'%';if(!seeking){$('#seek').value=Math.round(p*1000);$('#seek').style.setProperty('--p',(p*100)+'%')}
+  $('#tCur').textContent=fmt(c);$('#tDur').textContent=fmt(d)},500);
+const sk=$('#seek');sk.oninput=()=>{seeking=true;sk.style.setProperty('--p',sk.value/10+'%');$('#tCur').textContent=fmt(sk.value/1000*pDur())};
+sk.onchange=()=>{pSeek(sk.value/1000*pDur());seeking=false};
+$('#barPlay').onclick=$('#pp').onclick=toggle;$('#barNext').onclick=$('#next').onclick=()=>next();$('#prev').onclick=prev;
+$('#barLike').onclick=$('#fLike').onclick=()=>toggleLike(cur());
+$('#shuf').onclick=()=>{S.shuffle=!S.shuffle;save();renderPlayer()};
+$('#rep').onclick=()=>{S.repeat=(S.repeat+1)%3;save();renderPlayer()};
+$('#qClear').onclick=()=>{S.queue=S.queue.slice(0,S.idx+1);save();renderPlayer()};
+const openFull=()=>{document.body.classList.add('full')};
+$('#barTx').onclick=$('#pwEx').onclick=openFull;
+$('#fClose').onclick=()=>document.body.classList.remove('full');
+$('#fMore').onclick=()=>cur()&&trackMenu(cur(),'now',S.idx);
+
+window.vybeBack=()=>{if($('#sheet').classList.contains('on')){closeSheet();return true}
+  if(document.body.classList.contains('full')){document.body.classList.remove('full');return true}
+  if(view==='pl'){go('lib');return true}if(view!=='home'){go('home');return true}return false};
+window.vybeShared=txt=>{if(/VYBE1:/.test(txt)){importCodeSheet(txt);return}const m=txt.match(/https?:\/\/\S+/);if(!m)return;go('search');setTimeout(()=>{$('#sq').value=m[0];doSearch(m[0])},50)};
+
+document.documentElement.lang=S.lang;render();
+const fromHash=()=>{const h=decodeURIComponent(location.hash);if(!/VYBE1:/.test(h))return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>importCodeSheet(h),300)};fromHash();window.addEventListener('hashchange',fromHash);
+if(!NAT&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(cur()){document.body.classList.add('hasp');loadCur(false)}
+}
+</script>
+</body>
+</html>
