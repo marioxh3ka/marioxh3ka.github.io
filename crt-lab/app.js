@@ -508,33 +508,65 @@ async function loadLive(){
     if(srcNow!=='live') return;
     G=null; base=out; baseSec=300; S.tz='utc'; syncUI();
     $('#sym').textContent=CFG.LIVE_LABEL;
-    rebuild(false); $('#demo').textContent=CFG.LIVE_LABEL+' · collegamento in diretta…'; openWS();
+    rebuild(false); $('#demo').textContent=CFG.LIVE_LABEL+' · collegamento in diretta…'; lastMsg=Date.now(); openWS();
   }catch(e){
     $('#src').value='demo'; loadDemo();
     $('#demo').textContent='Prezzi live non raggiungibili ('+(e.message||'rete')+'): mostro i dati demo';
   }
 }
+let lastMsg=0, gapBusy=false, pend=null;
+const hhmmss=()=>new Date().toLocaleTimeString('it-IT');
+function scheduleRebuild(){
+  if(pend) return;
+  pend=setTimeout(()=>{
+    pend=null;
+    const r=chart.timeScale().getVisibleLogicalRange(), atEnd=r&&r.to>=cur.L.length-3;
+    rebuild(true); if(atEnd) chart.timeScale().scrollToRealTime();
+  },1000);
+}
+function mergeBar(b){
+  const i=findIdx(base,b.time);
+  if(i<base.length&&base[i].time===b.time) base[i]=b;
+  else if(i===base.length) base.push(b);
+  else base.splice(i,0,b);
+}
+// recupera le candele perse (telefono in standby, connessione caduta)
+async function fillGap(){
+  if(gapBusy||srcNow!=='live') return; gapBusy=true;
+  try{
+    const r=await fetch(`${BIN}?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=300`);
+    if(r.ok){
+      const a=await r.json();
+      for(const x of a) mergeBar({time:x[0]/1000,open:+x[1],high:+x[2],low:+x[3],close:+x[4]});
+      const last=base[base.length-1];
+      if(last) $('#demo').textContent=CFG.LIVE_LABEL+' · '+fmt(last.close)+' · aggiornato alle '+hhmmss();
+      scheduleRebuild();
+    }
+  }catch(e){}
+  gapBusy=false;
+}
 function openWS(){
   closeWS();
-  ws=new WebSocket('wss://data-stream.binance.vision/ws/'+CFG.LIVE_SYMBOL.toLowerCase()+'@kline_5m');
-  let pend=null;
-  ws.onopen=()=>{$('#liveDot').classList.add('on');$('#demo').textContent=CFG.LIVE_LABEL+' · in diretta'};
+  try{ws=new WebSocket('wss://data-stream.binance.vision/ws/'+CFG.LIVE_SYMBOL.toLowerCase()+'@kline_5m')}catch(e){ws=null;return}
+  ws.onopen=()=>{$('#liveDot').classList.add('on')};
   ws.onmessage=ev=>{
     let k; try{k=JSON.parse(ev.data).k}catch(e){return} if(!k) return;
-    const b={time:k.t/1000,open:+k.o,high:+k.h,low:+k.l,close:+k.c}, last=base[base.length-1];
-    if(last&&last.time===b.time) base[base.length-1]=b; else if(!last||b.time>last.time) base.push(b);
+    lastMsg=Date.now();
+    mergeBar({time:k.t/1000,open:+k.o,high:+k.h,low:+k.l,close:+k.c});
     $('#liveDot').classList.add('on');
-    $('#demo').textContent=CFG.LIVE_LABEL+' · in diretta · '+fmt(b.close);
-    if(!pend) pend=setTimeout(()=>{
-      pend=null;
-      const r=chart.timeScale().getVisibleLogicalRange(), atEnd=r&&r.to>=cur.L.length-3;
-      rebuild(true); if(atEnd) chart.timeScale().scrollToRealTime();
-    },1000);
+    $('#demo').textContent=CFG.LIVE_LABEL+' · in diretta · '+fmt(+k.c)+' · '+hhmmss();
+    scheduleRebuild();
   };
-  ws.onclose=()=>{$('#liveDot').classList.remove('on');if(srcNow==='live') wsTimer=setTimeout(openWS,3000)};
+  ws.onclose=()=>{ws=null;$('#liveDot').classList.remove('on');if(srcNow==='live') wsTimer=setTimeout(openWS,3000)};
 }
+// controllo ogni 10 s: se il flusso è fermo da più di 15 s, recupera e riconnette
+setInterval(()=>{
+  if(srcNow!=='live'||document.hidden) return;
+  if(Date.now()-lastMsg>15000){fillGap();openWS()}
+},10000);
 $('#src').onchange=e=>{const v=e.target.value;if(v==='live')loadLive();else if(v==='demo'){setLive(0);loadDemo()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&srcNow==='live'&&!ws)openWS()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&srcNow==='live'){fillGap();openWS()}});
+window.addEventListener('online',()=>{if(srcNow==='live'){fillGap();openWS()}});
 
 /* ---------- account: Supabase se configurato, altrimenti su questo browser ---------- */
 const modal=$('#modal');
