@@ -8,10 +8,10 @@ const ZONES = [
   ['ts','Turtle Soup','#e07bd6'],['sweep','Sweep','#ffe066'],['mss','MSS / OB','#5ec8e5'],['tp','Take profit','#3dbb84'],
   ['sl','Stop loss','#e0565b'],['dol','DOL (bias)','#ffd24a'],['tdo','True Day Open','#a9a395']
 ];
-const NUMS = ['maxShow','maxInside','swing','tsLook','ltfSwing','mssLook','buf','minRR','partial'];
+const NUMS = ['minRisk','maxShow','maxInside','swing','tsLook','ltfSwing','mssLook','buf','minRR','partial'];
 const SELS = ['htf','keyMode','entry','tz'];
-const CHKS = ['useBias','useWin','mClassic','mTwo','mInside','mDouble'];
-const S = {strategy:'crt', htf:'H4', ltf:'M15', keyMode:'key', entry:'ob', tz:'utc', useBias:true, useWin:false,
+const CHKS = ['noWeekend','useBias','useWin','mClassic','mTwo','mInside','mDouble'];
+const S = {strategy:'crt', htf:'H4', ltf:'M15', keyMode:'key', entry:'ob', tz:'utc', useBias:true, useWin:false, noWeekend:true, minRisk:2,
   mClassic:true, mTwo:true, mInside:true, mDouble:true, maxShow:2, maxInside:2, swing:2, tsLook:30, ltfSwing:2,
   mssLook:20, buf:0.5, minRR:1, partial:50,
   show:Object.fromEntries(ZONES.map(z=>[z[0],true])), col:Object.fromEntries(ZONES.map(z=>[z[0],z[2]]))};
@@ -107,7 +107,7 @@ function mkSig(dir,kind,t,price,x,crh,crl,mid,status){
   const sl=dir>0?x-S.buf:x+S.buf, tp=dir>0?crh:crl, risk=Math.abs(price-sl);
   const rr=risk>0?(tp-price)*dir/risk:0, m=nyMin(t);
   return {dir,kind,t,price,sl,tp,tp1:S.partial>0&&(dir>0?mid>price:mid<price)?mid:null,rr,status,
-    valid:rr>=S.minRR&&(!S.useWin||(m>=540&&m<=630))};
+    valid:rr>=S.minRR&&risk>=S.minRisk&&(!S.useWin||(m>=540&&m<=630))};
 }
 function detect(L,H,D,hs){
   const out=[], s=S.swing, q=S.ltfSwing, ls=cur.ls;
@@ -205,7 +205,7 @@ function detect(L,H,D,hs){
       if(dir>0?B.high>=tp:B.low<=tp){res='target';exitT=B.time;pnl=tp1?p*r1+(1-p)*rr:rr;break}
     }
     st.trade={t:L[entryI].time,entry,sl,tp,tp1,rr,res,exitT,pnl,hit1,
-      valid:rr>=S.minRR&&(!S.useWin||inWin),barLow:L[entryI].low,barHigh:L[entryI].high};
+      valid:rr>=S.minRR&&risk>=S.minRisk&&(!S.useWin||inWin),barLow:L[entryI].low,barHigh:L[entryI].high};
     out.push(st);
   }
   return out;
@@ -320,12 +320,15 @@ let sig='';
 })();
 
 /* ---------- ricalcolo ---------- */
+// mercato dell'oro chiuso: da venerdì 17:00 a domenica 17:00 ora di New York
+function isWknd(t){const x=new Date((t+nyOff(t)*3600)*1000),d=x.getUTCDay(),h=x.getUTCHours();return d===6||(d===5&&h>=17)||(d===0&&h<17)}
 function rebuild(keepView){
   if(TF[S.ltf]<baseSec) S.ltf=['M5','M15','M30'].find(k=>TF[k]>=baseSec)||S.ltf;
   if(TF[S.ltf]>=TF[S.htf]) S.htf='H4';
   cur.ls=TF[S.ltf]; cur.hs=TF[S.htf];
-  cur.L=TF[S.ltf]===baseSec?base:agg(base,cur.ls);
-  cur.H=agg(base,cur.hs,PH[S.htf]); cur.D=agg(base,86400,PH.D);
+  const B=S.noWeekend?base.filter(b=>!isWknd(b.time)):base;
+  cur.L=TF[S.ltf]===baseSec?B:agg(B,cur.ls);
+  cur.H=agg(B,cur.hs,PH[S.htf]); cur.D=agg(B,86400,PH.D);
   cur.bias=biasFor(cur.D,cur.D.length-1);
   cur.setups=S.strategy==='crt'?detect(cur.L,cur.H,cur.D,cur.hs):[];
   cur.tdo=[]; for(let i=1;i<cur.L.length;i++) if(nyMin(cur.L[i].time)<cur.ls/60&&nyMin(cur.L[i-1].time)>=cur.ls/60) cur.tdo.push({t:cur.L[i].time,p:cur.L[i].open});
