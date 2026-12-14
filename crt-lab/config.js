@@ -4,6 +4,7 @@ window.CFG = {
   LIVE_SYMBOL: "PAXGUSDT",
   LIVE_LABEL: "Oro live (PAXG)",
   DEFAULT_SOURCE: "live",          // "live" oppure "demo"
+  TV_SYMBOL: "OANDA:XAUUSD",       // simbolo del grafico TradingView
 
   // Account online (facoltativo): incolla qui i dati del tuo progetto Supabase.
   // Lasciali vuoti e il profilo verrà salvato solo nel browser di ogni utente.

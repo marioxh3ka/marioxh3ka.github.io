@@ -273,7 +273,10 @@ footer .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-bet
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 .legend{position:absolute;left:8px;top:6px;z-index:4;font-size:13px;pointer-events:none;color:var(--mute);background:rgba(11,11,12,.85);padding:2px 8px;border-radius:6px}
 .legend strong{color:var(--ink)}
-.demo{position:absolute;left:12px;bottom:34px;z-index:4;font-size:12px;color:var(--mute);background:rgba(11,11,12,.85);padding:3px 8px;border-radius:6px}
+.demo{position:absolute;left:12px;bottom:34px;z-index:4;font-size:12px;color:var(--mute);background:rgba(11,11,12,.85);padding:3px 8px;border-radius:6px;cursor:pointer;max-width:calc(100% - 90px)}
+.demo.warn{color:var(--gold2);border:1px solid var(--gold)}
+#tv{position:absolute;inset:0;z-index:8;background:#0b0b0c;color:var(--mute);display:flex;align-items:center;justify-content:center}
+#tv[hidden]{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
 .card h2{font-family:Manrope,sans-serif;font-size:15px;font-weight:800;letter-spacing:0;margin:0 0 8px;color:var(--gold2)}
 .field{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
@@ -311,8 +314,9 @@ tbody tr:hover{background:var(--panel)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <div class="bar">
   <div class="chip" hidden><span class="dot"></span><span id="sym">XAUUSD</span></div>
-  <select id="src" class="srcsel" aria-label="Fonte dei prezzi"><option value="live">Oro live (PAXG)</option><option value="demo">Demo simulata</option></select>
+  <select id="src" class="srcsel" aria-label="Fonte dei prezzi"><option value="live">Oro live</option><option value="demo">Demo simulata</option></select>
   <div class="tfs" id="tfs" role="group" aria-label="Timeframe grafico"></div>
+  <div class="tfs" id="view" role="group" aria-label="Tipo di grafico"><button type="button" data-v="crt" aria-pressed="true">Analisi CRT</button><button type="button" data-v="tv" aria-pressed="false">TradingView</button></div>
   <div class="sp"></div>
   <label class="btn ghost" for="csv" style="cursor:pointer">Carica CSV MT5</label>
   <input type="file" id="csv" accept=".csv,.txt" hidden>
@@ -320,6 +324,7 @@ tbody tr:hover{background:var(--panel)}
 <main class="app">
   <div class="chartbox">
     <div id="chart"></div>
+    <div id="tv" hidden></div>
     <canvas id="ov"></canvas>
     <div class="legend" id="legend"></div>
     <div class="demo" id="demo">Caricamento…</div>
@@ -483,8 +488,8 @@ tbody tr:hover{background:var(--panel)}
 
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

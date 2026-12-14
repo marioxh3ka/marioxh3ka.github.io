@@ -480,9 +480,59 @@ $('#csv').onchange=async e=>{
 };
 
 /* ---------- fonte dei prezzi: live (Binance), demo, CSV ---------- */
-const BIN='https://data-api.binance.vision/api/v3/klines';
-let ws=null, wsTimer=null, srcNow='demo';
-function closeWS(){if(ws){ws.onclose=null;ws.close();ws=null}clearTimeout(wsTimer);$('#liveDot').classList.remove('on')}
+// ---------- fonti dei prezzi live: se una non risponde passa alla successiva ----------
+async function getJSON(url,ms=8000){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  finally{clearTimeout(t)}
+}
+const binBar=x=>({time:x[0]/1000,open:+x[1],high:+x[2],low:+x[3],close:+x[4]});
+const PROV={
+  binance:{name:'Binance',ws:true,
+    async hist(){
+      let out=[], end=Date.now();
+      for(let k=0;k<8;k++){
+        let a;
+        try{a=await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=1000&endTime=${end}`)}
+        catch(e){a=await getJSON(`https://api.binance.com/api/v3/klines?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=1000&endTime=${end}`)}
+        if(!a.length) break;
+        out=a.map(binBar).concat(out); end=a[0][0]-1;
+        $('#demo').textContent=`Carico i prezzi live da Binance… ${out.length} candele`;
+      }
+      return out;
+    },
+    async recent(){
+      try{return (await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=300`)).map(binBar)}
+      catch(e){return (await getJSON(`https://api.binance.com/api/v3/klines?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=300`)).map(binBar)}
+    }},
+  coinbase:{name:'Coinbase',ws:false,
+    async page(endMs){
+      const end=new Date(endMs).toISOString(), start=new Date(endMs-300*300000).toISOString();
+      const a=await getJSON(`https://api.exchange.coinbase.com/products/PAXG-USD/candles?granularity=300&start=${start}&end=${end}`);
+      return a.map(x=>({time:x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4]})).sort((p,q)=>p.time-q.time);
+    },
+    async hist(){
+      let out=[], end=Date.now();
+      for(let k=0;k<10;k++){
+        const a=await this.page(end); if(!a.length) break;
+        out=a.concat(out); end=a[0].time*1000-1;
+        $('#demo').textContent=`Carico i prezzi live da Coinbase… ${out.length} candele`;
+      }
+      return out;
+    },
+    async recent(){return this.page(Date.now())}},
+  kraken:{name:'Kraken',ws:false,
+    async hist(){
+      const j=await getJSON('https://api.kraken.com/0/public/OHLC?pair=PAXGUSD&interval=5');
+      const k=Object.keys(j.result||{}).find(x=>x!=='last'); if(!k) throw new Error('nessun dato');
+      return j.result[k].map(x=>({time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4]}));
+    },
+    async recent(){return this.hist()}}
+};
+const ORDER=['binance','coinbase','kraken'];
+let ws=null, wsTimer=null, srcNow='demo', prov='binance', lastUpd=0, lastMsg=0, gapBusy=false, pend=null;
+const hhmmss=t=>new Date(t||Date.now()).toLocaleTimeString('it-IT');
+function closeWS(){if(ws){ws.onclose=null;try{ws.close()}catch(e){}ws=null}clearTimeout(wsTimer);$('#liveDot').classList.remove('on')}
 function loadDemo(){
   closeWS(); srcNow='demo'; $('#liveCtl').hidden=false;
   base=gen(); baseSec=300; S.tz='utc'; syncUI();
@@ -493,55 +543,53 @@ function loadDemo(){
 async function loadLive(){
   setLive(0); closeWS(); srcNow='live'; $('#liveCtl').hidden=true;
   $('#demo').textContent='Carico i prezzi live…';
-  try{
-    let out=[], end=Date.now();
-    for(let k=0;k<8;k++){
-      const r=await fetch(`${BIN}?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=1000&endTime=${end}`);
-      if(!r.ok) throw new Error('errore '+r.status);
-      const a=await r.json(); if(!a.length) break;
-      out=a.map(x=>({time:x[0]/1000,open:+x[1],high:+x[2],low:+x[3],close:+x[4]})).concat(out);
-      end=a[0][0]-1;
-      $('#demo').textContent=`Carico i prezzi live… ${out.length} candele`;
-    }
-    out=out.filter((b,i)=>i===0||b.time>out[i-1].time);
-    if(out.length<300) throw new Error('storico insufficiente');
-    if(srcNow!=='live') return;
-    G=null; base=out; baseSec=300; S.tz='utc'; syncUI();
-    $('#sym').textContent=CFG.LIVE_LABEL;
-    rebuild(false); $('#demo').textContent=CFG.LIVE_LABEL+' · collegamento in diretta…'; lastMsg=Date.now(); openWS();
-  }catch(e){
-    $('#src').value='demo'; loadDemo();
-    $('#demo').textContent='Prezzi live non raggiungibili ('+(e.message||'rete')+'): mostro i dati demo';
+  const errs=[];
+  for(const p of ORDER){
+    try{
+      let out=await PROV[p].hist();
+      out=out.filter((b,i)=>i===0||b.time>out[i-1].time);
+      if(out.length<300) throw new Error('storico corto');
+      if(srcNow!=='live') return;
+      prov=p; G=null; base=out; baseSec=300; S.tz='utc'; syncUI();
+      $('#sym').textContent=CFG.LIVE_LABEL;
+      rebuild(false); lastUpd=Date.now(); lastMsg=Date.now(); status();
+      if(PROV[p].ws) openWS();
+      return;
+    }catch(e){errs.push(PROV[p].name+': '+(e.name==='AbortError'?'tempo scaduto':e.message))}
   }
+  $('#src').value='demo'; loadDemo();
+  $('#demo').textContent='Nessuna fonte live raggiungibile ('+errs.join(' · ')+'). Tocca qui per riprovare.';
 }
-let lastMsg=0, gapBusy=false, pend=null;
-const hhmmss=()=>new Date().toLocaleTimeString('it-IT');
+function status(){
+  if(srcNow!=='live') return;
+  const last=base[base.length-1], age=Math.round((Date.now()-lastUpd)/1000);
+  const el=$('#demo');
+  if(age>45){el.textContent=`⚠ ${PROV[prov].name}: nessun prezzo nuovo da ${age} s · tocca qui per riprovare`;el.classList.add('warn')}
+  else{el.textContent=`${CFG.LIVE_LABEL} · ${PROV[prov].name} · ${last?fmt(last.close):''} · aggiornato alle ${hhmmss(lastUpd)}`;el.classList.remove('warn')}
+}
+setInterval(status,1000);
 function scheduleRebuild(){
   if(pend) return;
   pend=setTimeout(()=>{
     pend=null;
     const r=chart.timeScale().getVisibleLogicalRange(), atEnd=r&&r.to>=cur.L.length-3;
     rebuild(true); if(atEnd) chart.timeScale().scrollToRealTime();
-  },1000);
+  },800);
 }
 function mergeBar(b){
+  if(!(b.time>0)||!(b.close>0)) return;
   const i=findIdx(base,b.time);
   if(i<base.length&&base[i].time===b.time) base[i]=b;
   else if(i===base.length) base.push(b);
   else base.splice(i,0,b);
 }
-// recupera le candele perse (telefono in standby, connessione caduta)
+// chiede le ultime candele alla fonte attiva (anche come riserva se la diretta si ferma)
 async function fillGap(){
   if(gapBusy||srcNow!=='live') return; gapBusy=true;
   try{
-    const r=await fetch(`${BIN}?symbol=${CFG.LIVE_SYMBOL}&interval=5m&limit=300`);
-    if(r.ok){
-      const a=await r.json();
-      for(const x of a) mergeBar({time:x[0]/1000,open:+x[1],high:+x[2],low:+x[3],close:+x[4]});
-      const last=base[base.length-1];
-      if(last) $('#demo').textContent=CFG.LIVE_LABEL+' · '+fmt(last.close)+' · aggiornato alle '+hhmmss();
-      scheduleRebuild();
-    }
+    const a=await PROV[prov].recent();
+    for(const b of a) mergeBar(b);
+    lastUpd=Date.now(); $('#liveDot').classList.add('on'); scheduleRebuild();
   }catch(e){}
   gapBusy=false;
 }
@@ -551,22 +599,39 @@ function openWS(){
   ws.onopen=()=>{$('#liveDot').classList.add('on')};
   ws.onmessage=ev=>{
     let k; try{k=JSON.parse(ev.data).k}catch(e){return} if(!k) return;
-    lastMsg=Date.now();
+    lastMsg=lastUpd=Date.now();
     mergeBar({time:k.t/1000,open:+k.o,high:+k.h,low:+k.l,close:+k.c});
-    $('#liveDot').classList.add('on');
-    $('#demo').textContent=CFG.LIVE_LABEL+' · in diretta · '+fmt(+k.c)+' · '+hhmmss();
-    scheduleRebuild();
+    $('#liveDot').classList.add('on'); scheduleRebuild();
   };
-  ws.onclose=()=>{ws=null;$('#liveDot').classList.remove('on');if(srcNow==='live') wsTimer=setTimeout(openWS,3000)};
+  ws.onclose=()=>{ws=null;$('#liveDot').classList.remove('on');if(srcNow==='live'&&PROV[prov].ws) wsTimer=setTimeout(openWS,3000)};
 }
-// controllo ogni 10 s: se il flusso è fermo da più di 15 s, recupera e riconnette
+// ogni 10 s: senza diretta chiede i prezzi; con la diretta ferma da 15 s recupera e riconnette
 setInterval(()=>{
   if(srcNow!=='live'||document.hidden) return;
+  if(!PROV[prov].ws){fillGap();return}
   if(Date.now()-lastMsg>15000){fillGap();openWS()}
 },10000);
+$('#demo').addEventListener('click',()=>{if($('#demo').textContent.includes('riprovare')){$('#src').value='live';loadLive()}});
+// grafico ufficiale TradingView (XAUUSD vero) da affiancare all'analisi
+let tvLoaded=false;
+function loadTV(){
+  if(tvLoaded) return; tvLoaded=true;
+  const sc=document.createElement('script'); sc.src='https://s3.tradingview.com/tv.js';
+  sc.onload=()=>{try{new TradingView.widget({container_id:'tv',autosize:true,symbol:CFG.TV_SYMBOL||'OANDA:XAUUSD',interval:'15',
+    timezone:'America/New_York',theme:'dark',style:'1',locale:'it',backgroundColor:'#0b0b0c',gridColor:'#17161a',
+    hide_side_toolbar:false,allow_symbol_change:true,withdateranges:true})}catch(e){$('#tv').textContent='Grafico TradingView non disponibile'}};
+  sc.onerror=()=>{$('#tv').textContent='Grafico TradingView non raggiungibile';tvLoaded=false};
+  document.head.appendChild(sc);
+}
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-v]'); if(!b) return;
+  const tv=b.dataset.v==='tv';
+  document.querySelectorAll('#view button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('#tv').hidden=!tv; if(tv) loadTV();
+});
 $('#src').onchange=e=>{const v=e.target.value;if(v==='live')loadLive();else if(v==='demo'){setLive(0);loadDemo()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&srcNow==='live'){fillGap();openWS()}});
-window.addEventListener('online',()=>{if(srcNow==='live'){fillGap();openWS()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&srcNow==='live'){fillGap();if(PROV[prov].ws)openWS()}});
+window.addEventListener('online',()=>{if(srcNow==='live'){fillGap();if(PROV[prov].ws)openWS()}});
 
 /* ---------- account: Supabase se configurato, altrimenti su questo browser ---------- */
 const modal=$('#modal');
