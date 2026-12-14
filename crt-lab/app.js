@@ -352,27 +352,46 @@ const seen=new Set(); let feedReady=false;
 const ST={attesa:['In attesa','gold'],eseguito:['Eseguito','up'],annullato:['Annullato','dn'],scaduto:['Scaduto','mu']};
 const OUT={target:['Chiuso al target','up'],BE:['TP1 + breakeven','up'],stop:['Chiuso in stop','dn']};
 function nyLabel(t){const s=t+nyOff(t)*3600,x=new Date(s*1000);return String(x.getUTCDate()).padStart(2,'0')+'/'+String(x.getUTCMonth()+1).padStart(2,'0')+' '+String(x.getUTCHours()).padStart(2,'0')+':'+String(x.getUTCMinutes()).padStart(2,'0')+' NY'}
+// storico: ogni segnale nato resta salvato, anche se poi il setup si annulla
+let sigLog=null, logKey='', feedAll=false;
+function curLogKey(){return 'crtlab.sig.'+[$('#sym').textContent,S.htf,S.ltf,S.entry,S.keyMode,S.useBias,S.useWin,S.noWeekend,S.minRR,S.minRisk,S.mClassic,S.mTwo,S.mInside,S.mDouble].join('|')}
+function loadLog(){const k=curLogKey();if(k===logKey&&sigLog)return;logKey=k;feedReady=false;try{sigLog=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){sigLog={}}}
+function saveLog(){try{const v=Object.values(sigLog).sort((a,b)=>b.t-a.t).slice(0,300);const o={};for(const x of v)o[x.t+'|'+x.dir]=x;sigLog=o;localStorage.setItem(logKey,JSON.stringify(o))}catch(e){}}
 function renderFeed(){
   const box=$('#feedList'); if(!box) return;
   if(S.strategy!=='crt'){box.innerHTML='<p class="hint">Attiva la strategia per vedere i segnali.</p>';return}
-  const list=cur.setups.filter(s=>s.sig&&s.sig.valid).slice(-8).reverse();
-  const fresh=[];
-  for(const s of list){const k=s.sig.t+'|'+s.sig.dir;if(!seen.has(k)){seen.add(k);if(feedReady)fresh.push(k)}}
-  box.innerHTML=list.length?list.map(s=>{
-    const g=s.sig, k=g.t+'|'+g.dir, tr=s.trade;
-    let st=ST[g.status];
-    if(g.status==='eseguito'&&tr&&OUT[tr.res]) st=[OUT[tr.res][0]+' '+(tr.pnl>=0?'+':'')+tr.pnl.toFixed(1)+'R',OUT[tr.res][1]];
-    return `<article class="sg ${g.dir>0?'buy':'sell'}${fresh.includes(k)?' new':''}" data-s="${s.t1}" data-t="${g.t}" tabindex="0">
-      <div class="sg-h"><strong>${g.dir>0?'BUY':'SELL'} ${g.kind}</strong><span class="pill ${st[1]}">${st[0]}</span></div>
+  loadLog();
+  const now=new Set(), fresh=[];
+  for(const s of cur.setups){
+    if(!s.sig||!s.sig.valid) continue;
+    const g=s.sig, k=g.t+'|'+g.dir, tr=s.trade; now.add(k);
+    if(!sigLog[k]&&feedReady) fresh.push(k);
+    sigLog[k]={t:g.t,dir:g.dir,kind:g.kind,price:g.price,sl:g.sl,tp:g.tp,tp1:g.tp1,rr:g.rr,status:g.status,
+      model:s.model,s1:s.t1,res:tr&&g.status==='eseguito'?tr.res:null,pnl:tr?tr.pnl:0};
+  }
+  const first=cur.L.length?cur.L[0].time:0;
+  for(const k in sigLog){const x=sigLog[k];if(!now.has(k)&&x.t>=first&&x.status==='attesa')x.status='annullato'}
+  saveLog();
+  const list=Object.values(sigLog).sort((a,b)=>b.t-a.t);
+  box.classList.toggle('all',feedAll);
+  box.innerHTML=list.length?list.map(g=>{
+    const k=g.t+'|'+g.dir;
+    let st=ST[g.status]||ST.scaduto;
+    if(g.status==='eseguito'&&OUT[g.res]) st=[OUT[g.res][0]+' '+(g.pnl>=0?'+':'')+g.pnl.toFixed(1)+'R',OUT[g.res][1]];
+    return `<article class="sg ${g.dir>0?'buy':'sell'}${fresh.includes(k)?' new':''}" data-s="${g.s1}" data-t="${g.t}" tabindex="0">
+      <div class="sg-h"><strong>${g.dir>0?'BUY':'SELL'} ${esc(g.kind)}</strong><span class="pill ${st[1]}">${st[0]}</span></div>
       <div class="sg-p num">${fmt(g.price)}</div>
       <dl class="num"><div><dt>SL</dt><dd>${fmt(g.sl)}</dd></div><div><dt>TP1</dt><dd>${g.tp1?fmt(g.tp1):'—'}</dd></div><div><dt>TP2</dt><dd>${fmt(g.tp)}</dd></div><div><dt>RR</dt><dd>${g.rr.toFixed(1)}</dd></div></dl>
-      <div class="sg-f">${s.model} · ${nyLabel(g.t)}</div></article>`}).join('')
+      <div class="sg-f">${esc(g.model)} · ${nyLabel(g.t)}</div></article>`}).join('')
     :'<p class="hint">Nessun segnale con queste regole. Prova "Candele: Tutte" o togli il filtro bias.</p>';
-  if(fresh.length){const s=list.find(x=>x.sig.t+'|'+x.sig.dir===fresh[0]).sig;toast(`Nuovo segnale: ${s.dir>0?'BUY':'SELL'} ${s.kind} a ${fmt(s.price)}`)}
+  const more=$('#feedMore'); if(more){more.hidden=list.length<=6;more.textContent=feedAll?'Mostra meno':`Mostra tutti i segnali (${list.length})`}
+  $('#feedCount').textContent=list.length?`${list.length} segnali`:'';
+  if(fresh.length){const g=sigLog[fresh[0]];toast(`Nuovo segnale: ${g.dir>0?'BUY':'SELL'} ${g.kind} a ${fmt(g.price)}`)}
   feedReady=true;
 }
 let toastT=null;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4000)}
+$('#feedMore').onclick=()=>{feedAll=!feedAll;renderFeed()};
 $('#feedList').addEventListener('click',e=>{
   const c=e.target.closest('.sg'); if(!c) return;
   const i=findIdx(cur.L,+c.dataset.t); cur.sel=+c.dataset.s; sig='';

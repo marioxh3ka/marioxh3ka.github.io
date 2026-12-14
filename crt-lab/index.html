@@ -349,11 +349,14 @@ tbody tr:hover{background:var(--panel)}
 .sg-f{font-size:12px;color:var(--mute);margin-top:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);font-weight:700;padding:12px 18px;border-radius:12px;z-index:40;transition:transform .3s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0)}
-@media(max-width:600px){#feedList .sg:nth-child(n+5){display:none}}
+@media(max-width:600px){#feedList:not(.all) .sg:nth-child(n+7){display:none}}
+@media(min-width:601px){#feedList:not(.all) .sg:nth-child(n+13){display:none}}
+.more{margin-top:10px;width:100%}
+#feedCount{color:var(--mute);font-size:14px}
 </style>
   <section class="feed" aria-live="polite">
     <div class="feed-h">
-      <span class="live" id="liveDot"></span><h2>Segnali</h2>
+      <span class="live" id="liveDot"></span><h2>Segnali</h2><span id="feedCount"></span>
       <div class="lc" id="liveCtl" role="group" aria-label="Simulazione live">
         <button type="button" data-live="0" aria-pressed="true">Pausa</button>
         <button type="button" data-live="1" aria-pressed="false">Live ×1</button>
@@ -361,6 +364,7 @@ tbody tr:hover{background:var(--panel)}
       </div>
     </div>
     <div id="feedList"></div>
+    <button type="button" class="btn ghost more" id="feedMore" hidden>Mostra tutti i segnali</button>
     <p class="hint">BUY/SELL LIMIT: l'Order Block è stato inglobato e l'ordine aspetta il ritorno del prezzo. "Oro live" usa PAXG/USDT di Binance in tempo reale: segue l'oro spot ma può differire di qualche dollaro dal XAUUSD del tuo broker.</p>
   </section>
   <aside class="side" id="side">
