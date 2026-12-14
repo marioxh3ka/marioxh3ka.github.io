@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRT Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--panel2:#1b1a1d;--line:#2b2620;--ink:#ece6d8;--mute:#a39b8b;--gold:#d4af37;--gold2:#f3d98b;--up:#3dbb84;--down:#e0565b;--acc:#d4af37}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.01em;line-height:1.1;margin:0}
+a{color:var(--gold2)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:64px;padding-block:6px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Cinzel,serif;font-weight:700;font-size:20px;letter-spacing:.06em}
+.logo svg{flex:none}
+.logo b{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--gold2);background:var(--panel)}
+.sp{flex:1}
+.btn{background:linear-gradient(180deg,#e6c55a,#c49a25);border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:800;color:#141008;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn.danger{background:none;border:1px solid var(--down);color:var(--down)}
+@media(max-width:640px){.top nav{order:3;width:100%;justify-content:space-between}.top .wrap{gap:6px 10px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="CRT Lab, home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="9" width="6" height="14" fill="#d4af37"/><line x1="6" y1="4" x2="6" y2="27" stroke="#d4af37" stroke-width="1.5"/><rect x="12" y="13" width="6" height="7" fill="none" stroke="#f3d98b" stroke-width="1.5"/><line x1="15" y1="10" x2="15" y2="29" stroke="#f3d98b" stroke-width="1.5"/><rect x="21" y="5" width="6" height="15" fill="#d4af37"/><line x1="24" y1="2" x2="24" y2="22" stroke="#d4af37" stroke-width="1.5"/></svg>
+      CRT <b>LAB</b>
+    </a>
+    <nav aria-label="Sezioni">
+      <a href="#home">Home</a>
+      <a href="#strategia">Strategia</a>
+      <a href="#piattaforma">Piattaforma</a>
+    </nav>
+    <div class="sp"></div>
+    <button class="btn" id="userBtn">Registrati</button>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<div data-view="home">
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 75% 40%,rgba(212,175,55,.16),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:56px}
+.kicker{color:var(--gold);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:18px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.art{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:34px}.art{max-height:340px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Candle Range Theory · XAUUSD</p>
+      <h1>Ogni candela è un range. <em>Noi lo disegniamo per te.</em></h1>
+      <p class="lead">CRT Lab trova i setup CRT sul grafico: bias della giornata, candele chiave di New York, sweep della liquidità, Order Block di entrata e target. Tutto colorato, tutto spiegato.</p>
+      <div class="ctas">
+        <a class="btn" href="#piattaforma">Apri la piattaforma</a>
+        <a class="btn ghost" href="#strategia">Scopri la strategia</a>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 560 420" role="img" aria-label="Schema di un setup CRT: candela range, sweep sotto il minimo e salita verso il massimo">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset="1" stop-color="#b8892a"/></linearGradient></defs>
+      <g stroke="#1f1c17" stroke-width="1">
+        <line x1="0" y1="60" x2="560" y2="60"/><line x1="0" y1="140" x2="560" y2="140"/><line x1="0" y1="220" x2="560" y2="220"/><line x1="0" y1="300" x2="560" y2="300"/><line x1="0" y1="380" x2="560" y2="380"/>
+      </g>
+      <rect x="70" y="92" width="80" height="210" fill="rgba(212,175,55,.08)" stroke="rgba(212,175,55,.35)"/>
+      <line x1="70" y1="92" x2="520" y2="92" stroke="#f3d98b" stroke-width="2"/>
+      <line x1="70" y1="302" x2="520" y2="302" stroke="#c98b2e" stroke-width="2"/>
+      <line x1="70" y1="197" x2="520" y2="197" stroke="#8f887a" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <line x1="40" y1="352" x2="520" y2="352" stroke="#e07bd6" stroke-width="1.5" stroke-dasharray="7 5"/>
+      <text x="526" y="96" fill="#f3d98b" font-family="Manrope" font-weight="700" font-size="14">CRH</text>
+      <text x="526" y="306" fill="#c98b2e" font-family="Manrope" font-weight="700" font-size="14">CRL</text>
+      <text x="526" y="201" fill="#a39b8b" font-family="Manrope" font-weight="700" font-size="13">50%</text>
+      <text x="526" y="356" fill="#e07bd6" font-family="Manrope" font-weight="700" font-size="13">TS</text>
+      <line x1="110" y1="80" x2="110" y2="314" stroke="url(#g)" stroke-width="3"/>
+      <rect x="88" y="110" width="44" height="170" fill="url(#g)"/>
+      <line x1="230" y1="150" x2="230" y2="372" stroke="#b9b3a6" stroke-width="3"/>
+      <rect x="208" y="178" width="44" height="110" fill="#2a2824" stroke="#b9b3a6" stroke-width="2"/>
+      <line x1="350" y1="64" x2="350" y2="282" stroke="url(#g)" stroke-width="3"/>
+      <rect x="328" y="84" width="44" height="180" fill="url(#g)"/>
+      <path d="M230 392 l-12 18 h8 v14 h8 v-14 h8z" fill="#ffe066" transform="translate(0,-14)"/>
+      <rect x="390" y="92" width="110" height="185" fill="rgba(61,187,132,.16)"/>
+      <rect x="390" y="277" width="110" height="80" fill="rgba(224,86,91,.18)"/>
+      <text x="398" y="118" fill="#ece6d8" font-family="Manrope" font-weight="700" font-size="13">TP2</text>
+      <text x="398" y="190" fill="#ece6d8" font-family="Manrope" font-weight="700" font-size="13">TP1 50%</text>
+      <text x="398" y="296" fill="#ece6d8" font-family="Manrope" font-weight="700" font-size="13">ENTRY OB</text>
+      <text x="398" y="348" fill="#ece6d8" font-family="Manrope" font-weight="700" font-size="13">SL</text>
+      <text x="92" y="40" fill="#a39b8b" font-family="Manrope" font-size="13">Range</text>
+      <text x="204" y="40" fill="#a39b8b" font-family="Manrope" font-size="13">Sweep</text>
+      <text x="316" y="40" fill="#a39b8b" font-family="Manrope" font-size="13">Distribuzione</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.band{padding-block:56px;border-bottom:1px solid var(--line)}
+.band h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}
+.band .sub{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step .n{font-family:Cinzel,serif;color:var(--gold);font-size:34px;font-weight:700;line-height:1}
+.step h3{font-size:20px;margin:12px 0 8px}
+.step p{margin:0;color:var(--mute)}
+@media(max-width:860px){.steps3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Il metodo in tre passaggi</h2>
+    <p class="sub">La piattaforma segue lo stesso ordine che useresti a mano, dal timeframe alto all'entrata.</p>
+    <div class="steps3">
+      <div class="step"><div class="n">I</div><h3>Bias</h3><p>La candela daily di ieri dice dove si trova la liquidità di oggi: il DOL. Si tradano solo i setup in quella direzione.</p></div>
+      <div class="step"><div class="n">II</div><h3>Range e sweep</h3><p>Una candela H4 all'orario chiave di New York fissa CRH e CRL. La candela successiva prende gli stop oltre un lato e richiude dentro.</p></div>
+      <div class="step"><div class="n">III</div><h3>Entrata e target</h3><p>Sul timeframe basso si entra sull'Order Block inglobato. TP1 al 50% del range con breakeven, TP2 sul lato opposto.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat div{background:var(--bg);padding:22px}
+.feat h3{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;color:var(--gold2);margin-bottom:6px;letter-spacing:0}
+.feat p{margin:0;color:var(--mute)}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Cosa trovi nella piattaforma</h2>
+    <p class="sub">Un grafico in stile TradingView con la strategia già impostata, e ogni regola che puoi cambiare.</p>
+    <div class="feat">
+      <div><h3>Zone colorate</h3><p>Range, CRH, CRL, 50%, Turtle Soup, sweep, Order Block, TP e SL, ognuno con il suo colore che puoi personalizzare.</p></div>
+      <div><h3>Bias automatico</h3><p>Le sei regole della candela daily decidono il DOL di oggi e filtrano i setup contrari.</p></div>
+      <div><h3>Quattro modelli CRT</h3><p>Classic, Two Candle, Inside Bar e Double Purge, attivabili uno per uno.</p></div>
+      <div><h3>Statistiche dei segnali</h3><p>Ogni entrata con data, modello, RR ed esito in R, tenendo conto della chiusura parziale.</p></div>
+      <div><h3>I tuoi dati MT5</h3><p>Carichi un CSV esportato da MetaTrader 5 e la strategia lavora sui tuoi prezzi reali.</p></div>
+      <div><h3>Account personale</h3><p>Ti registri e ritrovi regole e colori salvati su ogni dispositivo.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{text-align:center;padding-block:64px;background:radial-gradient(700px 260px at 50% 0,rgba(212,175,55,.14),transparent 70%)}
+.cta h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:12px}
+.cta p{color:var(--mute);margin:0 auto 24px;max-width:56ch}
+.cta .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section class="cta">
+  <div class="wrap">
+    <h2>Pronto a vedere i tuoi setup?</h2>
+    <p>Crea l'account per salvare le tue regole, oppure apri subito la piattaforma con i dati di esempio.</p>
+    <div class="ctas"><button class="btn" data-open-account>Crea l'account</button><a class="btn ghost" href="#piattaforma">Apri la piattaforma</a></div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== STRATEGIA ===================== -->
+<div data-view="strategia" hidden>
+<style>
+.doc{padding-block:44px}
+.doc .wrap{max-width:920px}
+.doc h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:12px}
+.doc .lead{color:var(--mute);font-size:18px;margin:0 0 28px}
+.doc h2{font-size:24px;color:var(--gold2);margin:38px 0 12px}
+.doc p,.doc li{color:var(--ink)}
+.doc .kicker{color:var(--gold)}
+.doc ul{padding-left:20px}
+.doc li{margin:6px 0}
+.rules{display:grid;gap:8px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rule b{font-size:15px}
+.rule span{font-weight:800;text-align:right}
+.tfs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tfs-grid div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-weight:700}
+.tfs-grid small{display:block;color:var(--mute);font-weight:400}
+.note{border-left:3px solid var(--gold);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;color:var(--mute)}
+@media(max-width:600px){.rule{grid-template-columns:minmax(0,1fr)}.rule span{text-align:left}.tfs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<article class="doc">
+  <div class="wrap">
+    <p class="kicker">Guida alla strategia</p>
+    <h1>Candle Range Theory, regola per regola</h1>
+    <p class="lead">Si parte dalla direzione, poi si cerca una candela all'orario giusto e infine si entra con precisione. Ogni passaggio filtra quello dopo.</p>
+
+    <h2>1. Il bias: dove va il prezzo oggi</h2>
+    <p>Il Draw on Liquidity (DOL) viene prima di tutto: senza, si fa solo pattern trading. Si guarda come ha chiuso la candela daily di ieri rispetto a quella del giorno prima.</p>
+    <div class="rules">
+      <div class="rule"><b>Chiude sopra il massimo precedente</b><span class="up">Rialzista → PDH</span></div>
+      <div class="rule"><b>Chiude sotto il minimo precedente</b><span class="dn">Ribassista → PDL</span></div>
+      <div class="rule"><b>Stoppino lungo sopra, chiusura dentro</b><span class="dn">Ribassista</span></div>
+      <div class="rule"><b>Stoppino lungo sotto, chiusura dentro</b><span class="up">Rialzista</span></div>
+      <div class="rule"><b>Chiude dentro, mercato rialzista</b><span class="dn">Ritracciamento giù</span></div>
+      <div class="rule"><b>Chiude dentro, mercato ribassista</b><span class="up">Ritracciamento su</span></div>
+    </div>
+
+    <h2>2. Il tempo: le candele chiave</h2>
+    <p>Gli orari sono di New York. Sul grafico H4 contano le candele delle <b>21:00</b> (Asia), <b>1:00</b> (Londra) e <b>5:00</b> (pausa di Londra e apertura di New York): sono i range che la candela delle <b>9:00</b> va a manipolare. È il "9AM CRT", il setup più importante.</p>
+    <ul>
+      <li>Finestra di entrata: 9:00–10:00 o 9:30–10:30 NY (15:00–16:30 in Italia).</li>
+      <li>Si compra sotto l'apertura della candela delle 9:00 e si vende sopra.</li>
+      <li><b>NY continuation</b>: New York prosegue nella direzione presa da Londra.</li>
+      <li><b>NY reversal</b>: solo se il DOL del giorno è già stato preso e i massimi e minimi di Asia e Londra sono intatti.</li>
+    </ul>
+
+    <h2>3. I modelli CRT</h2>
+    <ul>
+      <li><b>Classic</b>: range, candela che fa la sweep e richiude dentro, distribuzione verso il lato opposto.</li>
+      <li><b>Two Candle</b>: la seconda candela fa la sweep e arriva già all'obiettivo. Tipico con le news.</li>
+      <li><b>Inside Bar</b>: una o più candele restano dentro il range e accumulano liquidità, poi arriva la sweep. Alta probabilità.</li>
+      <li><b>Double Purge</b>: il prezzo prende prima un lato e poi l'altro, e infine va verso il primo.</li>
+      <li><b>Multiple Candle</b> e <b>3rd candle reversal</b>: varianti più lente o rare, di solito a bassa probabilità.</li>
+    </ul>
+
+    <h2>4. L'entrata: Model #1</h2>
+    <p>Dopo la sweep si scende di timeframe. L'<b>Order Block</b> è la candela che scava sotto un minimo (o sopra un massimo) e poi viene inglobata. Si entra quando il prezzo torna sull'OB, con lo stop oltre l'estremo della sweep. In alternativa si usa il <b>MSS</b>: la chiusura oltre l'ultimo swing.</p>
+    <div class="tfs-grid">
+      <div>Weekly → H4<small>range → entrata</small></div><div>Daily → H1<small>range → entrata</small></div><div>H4 → M15<small>range → entrata</small></div>
+      <div>H1 → M5<small>range → entrata</small></div><div>M30 → M3<small>range → entrata</small></div><div>M15 → M1<small>range → entrata</small></div>
+    </div>
+
+    <h2>5. I target</h2>
+    <p>Il primo obiettivo è il <b>50% del range</b>: lì si chiude una parte e lo stop va a breakeven. Il secondo è il lato opposto, CRH o CRL. Se oltre c'è il DOL della giornata, è il target finale.</p>
+
+    <h2>6. Conferme in più</h2>
+    <ul>
+      <li><b>Turtle Soup</b>: la sweep che prende anche un minimo o massimo precedente evidente è più pulita.</li>
+      <li><b>SMT</b>: se l'oro fa un nuovo minimo e l'argento no, è una presa di liquidità e non un vero breakout.</li>
+      <li><b>True Day Open</b> (mezzanotte di New York): in trend rialzista si compra sotto, in trend ribassista si vende sopra.</li>
+      <li><b>Macro</b>: se salgono i rendimenti USA (US10Y), sale il dollaro e l'oro tende a scendere.</li>
+    </ul>
+    <p class="note">Il consiglio finale del metodo: scegli un solo modello, fai backtest e forward test, e concentrati su quello. Questa guida è a scopo di studio e non è un consiglio finanziario.</p>
+    <p style="margin-top:26px"><a class="btn" href="#piattaforma">Provala sulla piattaforma</a></p>
+  </div>
+</article>
+</div>
+
+<!-- ===================== PIATTAFORMA ===================== -->
+<div data-view="piattaforma" hidden>
+<style>
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.chip{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.srcsel{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;font-weight:700;color:var(--gold2)}
+.linkbtn{background:none;border:0;color:var(--gold2);text-decoration:underline;padding:6px 0;min-height:40px;text-align:left}
+.tfs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tfs button{background:none;border:0;border-radius:8px;padding:6px 12px;min-height:38px;color:var(--mute);font-weight:700}
+.tfs button[aria-pressed=true]{background:var(--gold);color:#141008}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"side chart" "side feed" "side sig"}
+.side{grid-area:side;border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:14px}
+.chartbox{grid-area:chart;position:relative;height:66vh;min-height:360px;border-bottom:1px solid var(--line);background:#0b0b0c}
+#chart{position:absolute;inset:0}
+#ov{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.legend{position:absolute;left:8px;top:6px;z-index:4;font-size:13px;pointer-events:none;color:var(--mute);background:rgba(11,11,12,.85);padding:2px 8px;border-radius:6px}
+.legend strong{color:var(--ink)}
+.demo{position:absolute;left:12px;bottom:34px;z-index:4;font-size:12px;color:var(--mute);background:rgba(11,11,12,.85);padding:3px 8px;border-radius:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-family:Manrope,sans-serif;font-size:15px;font-weight:800;letter-spacing:0;margin:0 0 8px;color:var(--gold2)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.field select,.field input[type=number],.big{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:42px;font-size:16px;width:100%}
+.big{font-weight:700}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.zone{display:flex;align-items:center;gap:8px;font-size:14px;min-height:42px}
+.zone input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+.zone input[type=color]{width:28px;height:28px;border:0;padding:0;background:none;border-radius:6px;margin-left:auto}
+.steps{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.steps b{color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.biasbox{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.biasbox:empty{display:none}
+.biasbox span{font-size:13px;color:var(--mute)}
+.biasbox strong{font-size:18px}
+.biasbox small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.up{color:var(--up)}.dn{color:var(--down)}.mu{color:var(--mute)}
+details summary{cursor:pointer;min-height:32px}
+.sig{grid-area:sig;padding:14px;display:flex;flex-direction:column;gap:12px}
+.sig h2{font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat strong{font-size:26px;font-weight:800;color:var(--gold2)}
+.stat strong.up{color:var(--up)}.stat strong.dn{color:var(--down)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;color:var(--mute);text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:8px}
+td{padding:8px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "feed" "side" "sig"}.side{border-right:0;border-bottom:1px solid var(--line)}.chartbox{height:58vh;min-height:320px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div class="bar">
+  <div class="chip" hidden><span class="dot"></span><span id="sym">XAUUSD</span></div>
+  <select id="src" class="srcsel" aria-label="Fonte dei prezzi"><option value="live">Oro live (PAXG)</option><option value="demo">Demo simulata</option></select>
+  <div class="tfs" id="tfs" role="group" aria-label="Timeframe grafico"></div>
+  <div class="sp"></div>
+  <label class="btn ghost" for="csv" style="cursor:pointer">Carica CSV MT5</label>
+  <input type="file" id="csv" accept=".csv,.txt" hidden>
+</div>
+<main class="app">
+  <div class="chartbox">
+    <div id="chart"></div>
+    <canvas id="ov"></canvas>
+    <div class="legend" id="legend"></div>
+    <div class="demo" id="demo">Caricamento…</div>
+  </div>
+<style>
+.feed{grid-area:feed;padding:14px;border-bottom:1px solid var(--line)}
+.feed-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.feed-h h2{font-size:20px}
+.live{width:10px;height:10px;border-radius:50%;background:#4a4741}
+.live.on{background:var(--up);box-shadow:0 0 0 4px rgba(61,187,132,.2)}
+.lc{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:auto}
+.lc button{background:none;border:0;border-radius:8px;padding:6px 10px;min-height:38px;color:var(--mute);font-weight:700;font-size:14px}
+.lc button[aria-pressed=true]{background:var(--gold);color:#141008}
+#feedList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sg{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--up);border-radius:12px;padding:12px;cursor:pointer}
+.sg.sell{border-left-color:var(--down)}
+.sg.new{animation:flash 2.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--gold);background:#2a2412}100%{box-shadow:none;background:var(--panel)}}
+.sg-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sg.buy .sg-h strong{color:var(--up)}.sg.sell .sg-h strong{color:var(--down)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--bg);border:1px solid var(--line)}
+.pill.gold{color:var(--gold2);border-color:var(--gold)}
+.sg-p{font-size:24px;font-weight:600;margin:6px 0}
+.sg dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;font-size:13px}
+.sg dt{color:var(--mute);font-family:Manrope,sans-serif}
+.sg dd{margin:0}
+.sg-f{font-size:12px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);font-weight:700;padding:12px 18px;border-radius:12px;z-index:40;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:600px){#feedList .sg:nth-child(n+5){display:none}}
+</style>
+  <section class="feed" aria-live="polite">
+    <div class="feed-h">
+      <span class="live" id="liveDot"></span><h2>Segnali</h2>
+      <div class="lc" id="liveCtl" role="group" aria-label="Simulazione live">
+        <button type="button" data-live="0" aria-pressed="true">Pausa</button>
+        <button type="button" data-live="1" aria-pressed="false">Live ×1</button>
+        <button type="button" data-live="10" aria-pressed="false">Live ×10</button>
+      </div>
+    </div>
+    <div id="feedList"></div>
+    <p class="hint">BUY/SELL LIMIT: l'Order Block è stato inglobato e l'ordine aspetta il ritorno del prezzo. "Oro live" usa PAXG/USDT di Binance in tempo reale: segue l'oro spot ma può differire di qualche dollaro dal XAUUSD del tuo broker.</p>
+  </section>
+  <aside class="side" id="side">
+    <div class="card">
+      <h2>Strategia</h2>
+      <select class="big" id="strat" aria-label="Strategia">
+        <option value="none">Nessuna (solo grafico)</option>
+        <option value="crt" selected>CRT · 9AM + DOL + Order Block</option>
+      </select>
+      <div class="biasbox" id="biasBox"></div>
+      <ol class="steps" style="margin-top:10px">
+        <li><b>Bias</b>: la candela daily decide il DOL (dove va il prezzo)</li>
+        <li><b>Range</b>: candela HTF all'orario chiave (1:00, 5:00, 9:00 NY)</li>
+        <li><b>Sweep</b>: la candela dopo prende CRH/CRL e richiude dentro</li>
+        <li><b>Entrata</b>: Order Block (Model #1) o MSS sul TF basso</li>
+        <li><b>Target</b>: TP1 al 50% del range + breakeven, TP2 sul lato opposto</li>
+      </ol>
+    </div>
+    <div class="card" id="params">
+      <h2>Regole</h2>
+      <div class="field"><label for="htf">TF range (HTF)</label><select id="htf"><option>H1</option><option selected>H4</option></select></div>
+      <div class="field"><label for="keyMode">Candele</label><select id="keyMode"><option value="all">Tutte</option><option value="key" selected>Orari chiave</option><option value="9am">Solo 9AM CRT</option></select></div>
+      <div class="field"><label for="entry">Entrata</label><select id="entry"><option value="ob" selected>Order Block</option><option value="mss">MSS</option></select></div>
+      <label class="zone"><input type="checkbox" id="useBias" checked>Solo nella direzione del bias DOL</label>
+      <label class="zone"><input type="checkbox" id="useWin">Entrata solo 9:00–10:30 NY</label>
+      <div class="field"><label for="partial">Chiusura parziale al 50% (%)</label><input type="number" id="partial" min="0" max="100" step="10" value="50"></div>
+      <h2 style="margin-top:12px">Modelli CRT</h2>
+      <div class="zones">
+        <label class="zone"><input type="checkbox" id="mClassic" checked>Classic</label>
+        <label class="zone"><input type="checkbox" id="mTwo" checked>Two Candle</label>
+        <label class="zone"><input type="checkbox" id="mInside" checked>Inside Bar</label>
+        <label class="zone"><input type="checkbox" id="mDouble" checked>Double Purge</label>
+      </div>
+    </div>
+    <details class="card">
+      <summary><h2 style="display:inline">Parametri avanzati</h2></summary>
+      <div class="field"><label for="tz">Orario dei dati</label><select id="tz"><option value="utc">UTC (Exness, demo)</option><option value="broker">Broker GMT+2/+3</option></select></div>
+      <div class="field"><label for="maxShow">Setup sul grafico</label><input type="number" id="maxShow" min="1" max="50" value="2"></div>
+      <div class="field"><label for="maxInside">Max inside bar</label><input type="number" id="maxInside" min="1" max="4" value="2"></div>
+      <div class="field"><label for="swing">Forza swing HTF</label><input type="number" id="swing" min="1" max="5" value="2"></div>
+      <div class="field"><label for="tsLook">Ricerca TS (barre HTF)</label><input type="number" id="tsLook" min="5" max="100" value="30"></div>
+      <div class="field"><label for="ltfSwing">Forza swing MSS</label><input type="number" id="ltfSwing" min="1" max="5" value="2"></div>
+      <div class="field"><label for="mssLook">Ricerca MSS (barre)</label><input type="number" id="mssLook" min="5" max="80" value="20"></div>
+      <div class="field"><label for="buf">Buffer SL (prezzo)</label><input type="number" id="buf" min="0" step="0.1" value="0.5"></div>
+      <div class="field"><label for="minRR">RR minimo</label><input type="number" id="minRR" min="0" step="0.1" value="1"></div>
+      <p class="hint">SMT (oro contro argento) è solo nell'EA: il sito ha un solo simbolo.</p>
+    </details>
+    <div class="card">
+      <h2>Zone e colori</h2>
+      <div class="zones" id="zones"></div>
+    </div>
+    <button class="btn" id="save">Salva impostazioni</button>
+    <p class="hint" id="saveMsg"></p>
+  </aside>
+  <section class="sig">
+    <h2 id="sigTitle">Segnali della strategia</h2>
+    <div class="stats" id="stats"></div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Data (NY)</th><th>Modello</th><th>Direzione</th><th>Entry</th><th>SL</th><th>TP</th><th>RR</th><th>Esito</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Tocca una riga per vedere il setup sul grafico. Orari in ora di New York. Esiti calcolati sulle candele del grafico: se SL e TP sono nella stessa candela conta come stop; con TP1 preso lo stop va a breakeven.</p>
+  </section>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>CRT Lab · strumento di studio della Candle Range Theory</span>
+    <span>Niente di questo sito è un consiglio finanziario. Il trading comporta il rischio di perdere capitale.</span>
+  </div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal.open{display:flex}
+.box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:24px;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.box h2{margin:0;font-size:26px;color:var(--gold2)}
+.box label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.box input[type=text],.box input[type=email],.box input[type=password],.box select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;min-height:44px;color:var(--ink)}
+.box .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chk{flex-direction:row!important;align-items:flex-start;gap:8px!important}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold)}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <form class="box" id="regForm">
+    <h2 id="mTitle">Crea il tuo account</h2>
+    <p class="hint" id="mSub" style="margin:0">Salva strategia, parametri e colori e ritrovali su ogni dispositivo.</p>
+    <div id="authFields" style="display:contents">
+      <label>Email<input type="email" id="rEmail" autocomplete="email"></label>
+      <label>Password<input type="password" id="rPass" minlength="6" autocomplete="current-password"></label>
+    </div>
+    <div id="profFields" style="display:contents">
+    <label>Nome utente<input type="text" id="rName" maxlength="30" autocomplete="nickname"></label>
+    <label>Esperienza
+      <select id="rLevel"><option>Principiante</option><option selected>Intermedio</option><option>Avanzato</option></select>
+    </label>
+    <label>Mercato preferito
+      <select id="rMarket"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>NAS100</option><option>US30</option><option>BTCUSD</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="rOk"><span>Ho capito che i segnali sono a scopo di studio e non sono consigli finanziari</span></label>
+    </div>
+    <button type="button" class="linkbtn" id="mSwitch" hidden>Hai già un account? Accedi</button>
+    <p class="hint" id="mErr" style="margin:0;color:var(--down)"></p>
+    <div class="row">
+      <button type="button" class="btn danger" id="mDel" hidden>Elimina profilo</button>
+      <button type="button" class="btn ghost" id="mClose">Annulla</button>
+      <button type="submit" class="btn" id="mOk">Registrati</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
